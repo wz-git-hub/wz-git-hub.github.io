@@ -9822,4 +9822,110 @@
         <tag>核验</tag>
       </tags>
   </entry>
+  <entry>
+    <title>MES 产线改名、本地工时库与实动工时重算（2026-11-23）</title>
+    <url>/posts/ov1123/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>开工数据的空值不是 M3，是 25T——上一版把两者混并了。</strong></p>
+<h2 id="一、口径更正：M3-与-25T-拆开"><a href="#一、口径更正：M3-与-25T-拆开" class="headerlink" title="一、口径更正：M3 与 25T 拆开"></a>一、口径更正：M3 与 25T 拆开</h2><p>之前我把 MES <code>ord_cmf_10</code> 里的空值当成 25T 的旧名做了别名合并（筛 25T 会命中 M3），<strong>这是错的</strong>。现在按你说的改回来了：</p>
+<table>
+<thead>
+<tr>
+<th>MES <code>ord_cmf_10</code></th>
+<th>归属</th>
+<th>筛选 <code>25T</code></th>
+<th>筛选 <code>M3</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>空</td>
+<td><strong>25T 手工流水线</strong></td>
+<td>✅ 命中</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>M3</code></td>
+<td><strong>M3 产线</strong>（另一条线）</td>
+<td>—</td>
+<td>✅ 命中</td>
+</tr>
+<tr>
+<td><code>C4</code> 等</td>
+<td>原样保留</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p><code>_mes_line_canon()</code> 现在只做「空 → 25T」一件事。MES 库一个字节没动。</p>
+<h2 id="二、本地工时库：三张表-按天-upsert"><a href="#二、本地工时库：三张表-按天-upsert" class="headerlink" title="二、本地工时库：三张表 + 按天 upsert"></a>二、本地工时库：三张表 + 按天 upsert</h2><p>启动后自动创建 <code>data/factory_metrics.db</code>，三张表：</p>
+<ul>
+<li>**<code>mes_start</code>**（开工，lot 主键）</li>
+<li>**<code>mes_report</code>**（报工，<code>lot+工序</code>主键）</li>
+<li><strong><code>sync_log</code></strong></li>
+</ul>
+<p>按天 upsert，不是 append——重复同步不会翻倍；同一工序多人报工保留最后一条。后台线程启动 15 秒后跑第一次、之后每 30 分钟一次。</p>
+<h2 id="三、实动工时重算：从-时间差-到-在场时长"><a href="#三、实动工时重算：从-时间差-到-在场时长" class="headerlink" title="三、实动工时重算：从&quot;时间差&quot;到&quot;在场时长&quot;"></a>三、实动工时重算：从&quot;时间差&quot;到&quot;在场时长&quot;</h2><p>原来一个工序的实动，是上一道报工到这次报工的跨度——人可能去别的工位取料、停线等件、待检，这些时段也被算进实动，达成率显得偏低。现在改成：<strong>在同一个窗口内每 10 秒查看一次该区域有没有人，只把&quot;有人&quot;的时间计入实动</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>视频工位</th>
+<th>工序</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>底层组装布线</td>
+<td><code>DCZZBX</code></td>
+<td>散热器清洁、IGBT预紧固、底层组装、底层布线、IGBT紧固、过程检查1</td>
+</tr>
+<tr>
+<td>上层组装</td>
+<td><code>SCZZ</code></td>
+<td>上层组装</td>
+</tr>
+<tr>
+<td>上层布线</td>
+<td><code>SCBX</code></td>
+<td>上层布线、过程检查2</td>
+</tr>
+</tbody></table>
+<h2 id="四、三个口径可切换，默认区域在场时长"><a href="#四、三个口径可切换，默认区域在场时长" class="headerlink" title="四、三个口径可切换，默认区域在场时长"></a>四、三个口径可切换，默认区域在场时长</h2><p>页面上加了效率达成率 tab，不改动原来的。演示数据实测：</p>
+<ul>
+<li><strong>区域在场时长</strong>（默认）：116.2%</li>
+<li><strong>区域人·分钟</strong>（在场×人数，2人协作算双份）：105.4%</li>
+<li><strong>开报工时间差</strong>（旧口径，留着做对比）：98.9%</li>
+</ul>
+<p>三者差异正好对应&quot;人离开区域的时间&quot;和&quot;几个人同时在场&quot;这两件事。标准工时来自 V2-城信2 的 SQL 查询，最新数据更新到昨天；覆盖率低时自动回落到原逻辑并标注来源。</p>
+<h2 id="五、遗留与下一步"><a href="#五、遗留与下一步" class="headerlink" title="五、遗留与下一步"></a>五、遗留与下一步</h2><p>视频流和开工数据的名字还没改完（M3→25T），另一个对话里待确认；标准工时库只同步到昨天，明天要补上当天分区。</p>
+]]></content>
+      <categories>
+        <category>工厂数字化</category>
+      </categories>
+      <tags>
+        <tag>制造</tag>
+        <tag>数据治理</tag>
+        <tag>工时分析</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>英伟达董事会&quot;换尺子&quot;：从知乎双热点到跨平台共振，43字标题背后的算术与政治输入验证（2026-11-24）</title>
+    <url>/posts/ov1124/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>同一批董事会11天投出两张相反全票，&quot;离开&quot;和&quot;回来&quot;用的不是同一把尺子——但真正改写论点结构的是：国安委员会早在11&#x2F;17就设立了。</strong></p>
+<p>选题当天抓到的核心素材是知乎热榜#15（NVIDIA董事会恢复黄仁勋职务）与#20（回归后能否修复市场信心），两条同源双热点，叠加微博#1&#x2F;#6&#x2F;#17&#x2F;#19四条同题热搜形成跨平台共振。先深挖一手信源验证关键数字，再并行核验脚本、生成封面、起草正文。</p>
+<h2 id="一、选题定位：同源双热点与跨平台共振"><a href="#一、选题定位：同源双热点与跨平台共振" class="headerlink" title="一、选题定位：同源双热点与跨平台共振"></a>一、选题定位：同源双热点与跨平台共振</h2><p>知乎热榜上&quot;董事会恢复黄仁勋职务&quot;和&quot;回归后能否修复市场信心&quot;天然衔接前一天发布的&quot;全球拆杠杆&#x2F;英伟达跌14%&quot;，两条同题热搜叠加微博四条对应条目构成共振信号。先拉一手信源确认事实链，再并行做脚本核验与封面生成。</p>
+<h2 id="二、算术支点：5-2倍定价差与账面除市值增量"><a href="#二、算术支点：5-2倍定价差与账面除市值增量" class="headerlink" title="二、算术支点：5.2倍定价差与账面除市值增量"></a>二、算术支点：5.2倍定价差与账面除市值增量</h2><p>核心数字锚定&quot;来和走定价差&quot;——1820亿 vs 9520亿 &#x3D; <strong>5.2倍</strong>，以及个人账面÷市值增量的推导关系。正文初稿7184字符未达9500+目标，扩写后到10634字符通过格式检查（标题43字、无乱码残留）。</p>
+<h2 id="三、核验检索改写论点结构：11-17与政治输入"><a href="#三、核验检索改写论点结构：11-17与政治输入" class="headerlink" title="三、核验检索改写论点结构：11&#x2F;17与政治输入"></a>三、核验检索改写论点结构：11&#x2F;17与政治输入</h2><p>这是当天最关键的发现。二次核验检索直接改写了核心论点：<strong>国家安全与出口管制监督委员会早在11&#x2F;17就设立了</strong>——正是&quot;无意让他回来&quot;那天，主席4个月前才进董事会、无任何政府任职经历。这意味着董事会认定的&quot;国家安全风险&quot;从来不是技术性可判定物，是政治输入。这个事实把&quot;离开&quot;用的内部标准（公司行为准则与文化规范）和&quot;回来&quot;用的外部标准（&quot;坦诚&quot;+美国政府高层意见+据此确信不构成国家安全风险）的对照关系钉死在了时间线上。</p>
+<h2 id="四、精度修正与算术复核"><a href="#四、精度修正与算术复核" class="headerlink" title="四、精度修正与算术复核"></a>四、精度修正与算术复核</h2><p>初稿中<code>155.45</code>是预修正值，核验后确认为<strong>155.46</strong>。对照market data表逐项验算，把推导数字全部对齐。扩写时一度漏掉详细回撤段落（detailed drawdown passage），发现后立即恢复——它是重要数据点，不能丢。</p>
+<h2 id="五、发布验证与反爬处理"><a href="#五、发布验证与反爬处理" class="headerlink" title="五、发布验证与反爬处理"></a>五、发布验证与反爬处理</h2><p>编辑路径走<code>/edit</code>+&quot;更新&quot;按钮点击成功上线后，直接浏览器访问触发40362限流和API 403反爬。复用<code>verify-article.py</code>的backoff逻辑重新抓取确认：封面存活（<code>og:image</code> present）、标题正确、全文渲染正常、16216字符在线、51&#x2F;51关键词命中、控制词正确缺席，无throttling残留。</p>
+<h2 id="六、收尾与遗留"><a href="#六、收尾与遗留" class="headerlink" title="六、收尾与遗留"></a>六、收尾与遗留</h2><p><strong>已发布完成。</strong> <a href="https://zhuanlan.zhihu.com/p/2108465067847050185">https://zhuanlan.zhihu.com/p/2108465067847050185</a> 《一天涨9520亿，6天前还说&quot;无意让他回来&quot;：英伟达换掉的不是CEO，是量人的那把尺子》（43字）。封面构图——冷蓝光束上一排立方体、一个空位、上方悬着一个正在回落的立方体——零伪文本，直接图解论点。</p>
+<p><strong>遗留：</strong> 算术支点表格中&quot;个人账面÷市值增量&quot;这一行在素材里被截断，未完整落进正文；<code>155.46</code>与<code>1820亿/9520亿</code>的精确小数位下次需要重新对照market data确认。</p>
+]]></content>
+      <categories>
+        <category>自动化运维</category>
+      </categories>
+      <tags>
+        <tag>量化</tag>
+        <tag>内容生产</tag>
+        <tag>核验</tag>
+      </tags>
+  </entry>
 </search>

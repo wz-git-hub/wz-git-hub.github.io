@@ -6,7 +6,7 @@
   <link href="https://blog.demohappy.top/atom.xml" rel="self"/>
   
   <link href="https://blog.demohappy.top/"/>
-  <updated>2026-11-22T00:33:39.107Z</updated>
+  <updated>2026-11-24T00:34:09.200Z</updated>
   <id>https://blog.demohappy.top/</id>
   
   <author>
@@ -15,6 +15,56 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>英伟达董事会&quot;换尺子&quot;：从知乎双热点到跨平台共振，43字标题背后的算术与政治输入验证（2026-11-24）</title>
+    <link href="https://blog.demohappy.top/posts/ov1124/"/>
+    <id>https://blog.demohappy.top/posts/ov1124/</id>
+    <published>2026-11-24T13:30:00.000Z</published>
+    <updated>2026-11-24T00:34:09.200Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>同一批董事会11天投出两张相反全票，&quot;离开&quot;和&quot;回来&quot;用的不是同一把尺子——但真正改写论点结构的是：国安委员会早在11&#x2F;17就设立了。</strong></p><p>选题当天抓到的核心素材是知乎热榜#15（NVIDIA董事会恢复黄仁勋职务）与#20（回归后能否修复市场信心），两条同源双热点，叠加微博#1&#x2F;#6&#x2F;#17&#x2F;#19四条同题热搜形成跨平台共振。先深挖一手信源验证关键数字，再并行核验脚本、生成封面、起草正文。</p><h2 id="一、选题定位：同源双热点与跨平台共振"><a href="#一、选题定位：同源双热点与跨平台共振" class="headerlink" title="一、选题定位：同源双热点与跨平台共振"></a>一、选题定位：同源双热点与跨平台共振</h2><p>知乎热榜上&quot;董事会恢复黄仁勋职务&quot;和&quot;回归后能否修复市场信心&quot;天然衔接前一天发布的&quot;全球拆杠杆&#x2F;英伟达跌14%&quot;，两条同题热搜叠加微博四条对应条目构成共振信号。先拉一手信源确认事实链，再并行做脚本核验与封面生成。</p><h2 id="二、算术支点：5-2倍定价差与账面除市值增量"><a href="#二、算术支点：5-2倍定价差与账面除市值增量" class="headerlink" title="二、算术支点：5.2倍定价差与账面除市值增量"></a>二、算术支点：5.2倍定价差与账面除市值增量</h2><p>核心数字锚定&quot;来和走定价差&quot;——1820亿 vs 9520亿 &#x3D; <strong>5.2倍</strong>，以及个人账面÷市值增量的推导关系。正文初稿7184字符未达9500+目标，扩写后到10634字符通过格式检查（标题43字、无乱码残留）。</p><h2 id="三、核验检索改写论点结构：11-17与政治输入"><a href="#三、核验检索改写论点结构：11-17与政治输入" class="headerlink" title="三、核验检索改写论点结构：11&#x2F;17与政治输入"></a>三、核验检索改写论点结构：11&#x2F;17与政治输入</h2><p>这是当天最关键的发现。二次核验检索直接改写了核心论点：<strong>国家安全与出口管制监督委员会早在11&#x2F;17就设立了</strong>——正是&quot;无意让他回来&quot;那天，主席4个月前才进董事会、无任何政府任职经历。这意味着董事会认定的&quot;国家安全风险&quot;从来不是技术性可判定物，是政治输入。这个事实把&quot;离开&quot;用的内部标准（公司行为准则与文化规范）和&quot;回来&quot;用的外部标准（&quot;坦诚&quot;+美国政府高层意见+据此确信不构成国家安全风险）的对照关系钉死在了时间线上。</p><h2 id="四、精度修正与算术复核"><a href="#四、精度修正与算术复核" class="headerlink" title="四、精度修正与算术复核"></a>四、精度修正与算术复核</h2><p>初稿中<code>155.45</code>是预修正值，核验后确认为<strong>155.46</strong>。对照market data表逐项验算，把推导数字全部对齐。扩写时一度漏掉详细回撤段落（detailed drawdown passage），发现后立即恢复——它是重要数据点，不能丢。</p><h2 id="五、发布验证与反爬处理"><a href="#五、发布验证与反爬处理" class="headerlink" title="五、发布验证与反爬处理"></a>五、发布验证与反爬处理</h2><p>编辑路径走<code>/edit</code>+&quot;更新&quot;按钮点击成功上线后，直接浏览器访问触发40362限流和API 403反爬。复用<code>verify-article.py</code>的backoff逻辑重新抓取确认：封面存活（<code>og:image</code> present）、标题正确、全文渲染正常、16216字符在线、51&#x2F;51关键词命中、控制词正确缺席，无throttling残留。</p><h2 id="六、收尾与遗留"><a href="#六、收尾与遗留" class="headerlink" title="六、收尾与遗留"></a>六、收尾与遗留</h2><p><strong>已发布完成。</strong> <a href="https://zhuanlan.zhihu.com/p/2108465067847050185">https://zhuanlan.zhihu.com/p/2108465067847050185</a> 《一天涨9520亿，6天前还说&quot;无意让他回来&quot;：英伟达换掉的不是CEO，是量人的那把尺子》（43字）。封面构图——冷蓝光束上一排立方体、一个空位、上方悬着一个正在回落的立方体——零伪文本，直接图解论点。</p><p><strong>遗留：</strong> 算术支点表格中&quot;个人账面÷市值增量&quot;这一行在素材里被截断，未完整落进正文；<code>155.46</code>与<code>1820亿/9520亿</code>的精确小数位下次需要重新对照market data确认。</p>]]></content>
+    
+    
+    <summary type="html">知乎#15/#20同源双热点叠加微博四条同题热搜形成跨平台共振。文章围绕董事会11天两张相反全票展开，核验检索发现国安委员会11/17设立、主席无政府背景等关键事实改写论点结构，最终51词命中、控制词缺席验证通过发布。</summary>
+    
+    
+    
+    <category term="自动化运维" scheme="https://blog.demohappy.top/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E8%BF%90%E7%BB%B4/"/>
+    
+    
+    <category term="量化" scheme="https://blog.demohappy.top/tags/%E9%87%8F%E5%8C%96/"/>
+    
+    <category term="内容生产" scheme="https://blog.demohappy.top/tags/%E5%86%85%E5%AE%B9%E7%94%9F%E4%BA%A7/"/>
+    
+    <category term="核验" scheme="https://blog.demohappy.top/tags/%E6%A0%B8%E9%AA%8C/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>MES 产线改名、本地工时库与实动工时重算（2026-11-23）</title>
+    <link href="https://blog.demohappy.top/posts/ov1123/"/>
+    <id>https://blog.demohappy.top/posts/ov1123/</id>
+    <published>2026-11-23T13:30:00.000Z</published>
+    <updated>2026-11-24T00:34:48.980Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>开工数据的空值不是 M3，是 25T——上一版把两者混并了。</strong></p><h2 id="一、口径更正：M3-与-25T-拆开"><a href="#一、口径更正：M3-与-25T-拆开" class="headerlink" title="一、口径更正：M3 与 25T 拆开"></a>一、口径更正：M3 与 25T 拆开</h2><p>之前我把 MES <code>ord_cmf_10</code> 里的空值当成 25T 的旧名做了别名合并（筛 25T 会命中 M3），<strong>这是错的</strong>。现在按你说的改回来了：</p><table><thead><tr><th>MES <code>ord_cmf_10</code></th><th>归属</th><th>筛选 <code>25T</code></th><th>筛选 <code>M3</code></th></tr></thead><tbody><tr><td>空</td><td><strong>25T 手工流水线</strong></td><td>✅ 命中</td><td>—</td></tr><tr><td><code>M3</code></td><td><strong>M3 产线</strong>（另一条线）</td><td>—</td><td>✅ 命中</td></tr><tr><td><code>C4</code> 等</td><td>原样保留</td><td>—</td><td>—</td></tr></tbody></table><p><code>_mes_line_canon()</code> 现在只做「空 → 25T」一件事。MES 库一个字节没动。</p><h2 id="二、本地工时库：三张表-按天-upsert"><a href="#二、本地工时库：三张表-按天-upsert" class="headerlink" title="二、本地工时库：三张表 + 按天 upsert"></a>二、本地工时库：三张表 + 按天 upsert</h2><p>启动后自动创建 <code>data/factory_metrics.db</code>，三张表：</p><ul><li>**<code>mes_start</code>**（开工，lot 主键）</li><li>**<code>mes_report</code>**（报工，<code>lot+工序</code>主键）</li><li><strong><code>sync_log</code></strong></li></ul><p>按天 upsert，不是 append——重复同步不会翻倍；同一工序多人报工保留最后一条。后台线程启动 15 秒后跑第一次、之后每 30 分钟一次。</p><h2 id="三、实动工时重算：从-时间差-到-在场时长"><a href="#三、实动工时重算：从-时间差-到-在场时长" class="headerlink" title="三、实动工时重算：从&quot;时间差&quot;到&quot;在场时长&quot;"></a>三、实动工时重算：从&quot;时间差&quot;到&quot;在场时长&quot;</h2><p>原来一个工序的实动，是上一道报工到这次报工的跨度——人可能去别的工位取料、停线等件、待检，这些时段也被算进实动，达成率显得偏低。现在改成：<strong>在同一个窗口内每 10 秒查看一次该区域有没有人，只把&quot;有人&quot;的时间计入实动</strong>。</p><table><thead><tr><th>区域</th><th>视频工位</th><th>工序</th></tr></thead><tbody><tr><td>底层组装布线</td><td><code>DCZZBX</code></td><td>散热器清洁、IGBT预紧固、底层组装、底层布线、IGBT紧固、过程检查1</td></tr><tr><td>上层组装</td><td><code>SCZZ</code></td><td>上层组装</td></tr><tr><td>上层布线</td><td><code>SCBX</code></td><td>上层布线、过程检查2</td></tr></tbody></table><h2 id="四、三个口径可切换，默认区域在场时长"><a href="#四、三个口径可切换，默认区域在场时长" class="headerlink" title="四、三个口径可切换，默认区域在场时长"></a>四、三个口径可切换，默认区域在场时长</h2><p>页面上加了效率达成率 tab，不改动原来的。演示数据实测：</p><ul><li><strong>区域在场时长</strong>（默认）：116.2%</li><li><strong>区域人·分钟</strong>（在场×人数，2人协作算双份）：105.4%</li><li><strong>开报工时间差</strong>（旧口径，留着做对比）：98.9%</li></ul><p>三者差异正好对应&quot;人离开区域的时间&quot;和&quot;几个人同时在场&quot;这两件事。标准工时来自 V2-城信2 的 SQL 查询，最新数据更新到昨天；覆盖率低时自动回落到原逻辑并标注来源。</p><h2 id="五、遗留与下一步"><a href="#五、遗留与下一步" class="headerlink" title="五、遗留与下一步"></a>五、遗留与下一步</h2><p>视频流和开工数据的名字还没改完（M3→25T），另一个对话里待确认；标准工时库只同步到昨天，明天要补上当天分区。</p>]]></content>
+    
+    
+    <summary type="html">开工数据里空产线被误并入 M3，需拆回独立；报工时间差被当成实动工时导致达成率失真。引入视频采样在场时长替代纯时间差计算，新增本地 SQLite 三表做按天 upsert，默认口径区域在场时长实测 116.2%、人·分钟 105.4%、旧口径 98.9%，三口径可切换对比。</summary>
+    
+    
+    
+    <category term="工厂数字化" scheme="https://blog.demohappy.top/categories/%E5%B7%A5%E5%8E%82%E6%95%B0%E5%AD%97%E5%8C%96/"/>
+    
+    
+    <category term="制造" scheme="https://blog.demohappy.top/tags/%E5%88%B6%E9%80%A0/"/>
+    
+    <category term="数据治理" scheme="https://blog.demohappy.top/tags/%E6%95%B0%E6%8D%AE%E6%B2%BB%E7%90%86/"/>
+    
+    <category term="工时分析" scheme="https://blog.demohappy.top/tags/%E5%B7%A5%E6%97%B6%E5%88%86%E6%9E%90/"/>
+    
+  </entry>
   
   <entry>
     <title>把知乎热榜 #19 和 H200 出口清单合并成一篇&quot;三方对照&quot;长文（2026-11-22）</title>
@@ -465,56 +515,6 @@
     <category term="数据核验" scheme="https://blog.demohappy.top/tags/%E6%95%B0%E6%8D%AE%E6%A0%B8%E9%AA%8C/"/>
     
     <category term="选题策略" scheme="https://blog.demohappy.top/tags/%E9%80%89%E9%A2%98%E7%AD%96%E7%95%A5/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>博客书库快照停在23天前：把books.json从静态导出改成daily_refresh自动刷新（2026-11-02）</title>
-    <link href="https://blog.demohappy.top/posts/ov1102/"/>
-    <id>https://blog.demohappy.top/posts/ov1102/</id>
-    <published>2026-11-02T13:30:00.000Z</published>
-    <updated>2026-11-03T00:38:18.888Z</updated>
-    
-    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>数据源在动，页面永远不动——除非你给它一条自动刷新的命。</strong></p><p>今天最疼的一课：<code>http://127.0.0.1:8800/</code>（跑的是 <code>E:\yunpan_hub\server.py</code>）直读 <code>data/meta.db</code>，能搜到《智能体设计模式》id&#x3D;1056；但博客 <code>/books/</code> 页面死活找不到。一查，<code>source/books/books.json</code> 的 <code>generatedAt</code> 停在 <code>2026-10-10 10:37</code>——整整 23 天没人导出过。</p><h2 id="一、幽灵账本：932-vs-923"><a href="#一、幽灵账本：932-vs-923" class="headerlink" title="一、幽灵账本：932 vs 923"></a>一、幽灵账本：932 vs 923</h2><p>快照里 932 本，DB 实际只有 923 本。差的那 10 个 id（1&#x2F;3&#x2F;4&#x2F;5&#x2F;25&#x2F;150&#x2F;151&#x2F;983&#x2F;994&#x2F;1012）在库里早被删或去重了，但线上一直挂着幽灵条目。</p><p><strong>按 DB 重新导出后归零。</strong></p><h2 id="二、修法三步走"><a href="#二、修法三步走" class="headerlink" title="二、修法三步走"></a>二、修法三步走</h2><ol><li><code>python .workbuddy/scripts/export_books.py</code> 全量重导——923 本，封面 +1 &#x2F; 清掉 10 个幽灵</li><li><code>hexo clean &amp;&amp; hexo g &amp;&amp; hexo deploy</code> ——主域 3 分钟生效，Pages ≈50s</li><li><strong>防复发</strong>：<code>export_books.py</code> 新增 <code>--check</code>（DB 指纹 &#x3D; 书数 &#x2F; 最新入库日 &#x2F; 总字节），写入 <code>stats.dbMaxAdded</code>；exit 0&#x3D;新鲜、10&#x3D;过期。<code>daily_refresh.sh</code> 新增第 4.5 步「书库快照」，<code>--check</code> 变了才重导并置 CHANGED&#x3D;1，平时不动封面、不触发构建</li></ol><h2 id="三、验证闭环"><a href="#三、验证闭环" class="headerlink" title="三、验证闭环"></a>三、验证闭环</h2><p>部署 commit <code>29499e68</code> 后：</p><ul><li><code>https://blog.demohappy.top/books/books.json</code> → <code>dbMaxAdded=2026-11-02</code>、923 本、含 id 1056 ✓</li><li><code>/books/covers/1056.jpg</code> → 200 &#x2F; 31811 B ✓</li></ul><h2 id="四、教训（写进-runbook）"><a href="#四、教训（写进-runbook）" class="headerlink" title="四、教训（写进 runbook）"></a>四、教训（写进 runbook）</h2><p><strong>凡是「静态快照 + 外部数据源」的页面，必须有一条 <code>--check</code> 漂移检测挂进 daily_refresh。</strong> 否则数据源动了、页面永远不动，而且没人报错——23 天里书库只多了这一本，没有任何告警。</p><h2 id="五、遗留"><a href="#五、遗留" class="headerlink" title="五、遗留"></a>五、遗留</h2><ul><li>1056 那条入库时元数据还是占位符（标题取的是 PDF 内嵌副题&quot;智能体设计模式：智能系统构建实战指南&quot;、作者写着 &quot;Author&quot;），今天已手动修成正确书名 + <code>安东尼奥·古利（Antonio Gulli）著 · Jimmy Song 译</code>，但 export_books.py 本身不处理元数据清洗——下次入库如果碰到同类脏数据还得手改</li><li><code>--check</code> 目前只在 daily_refresh 里跑一次；如果临时手动导过、没走脚本入口，指纹不会更新。下一步考虑把 check 逻辑抽成独立函数供任意调用方复用</li></ul>]]></content>
-    
-    
-    <summary type="html">8800端口直读meta.db能看到id=1056的新书，但博客/books/搜不到——因为source/books/books.json是10月10日的静态快照，daily_refresh.sh里没有任何books步骤。根因定位后全量重导923本、上线验证通过，并新增--check漂移检测挂进每日脚本防复发。</summary>
-    
-    
-    
-    <category term="自动化运维" scheme="https://blog.demohappy.top/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E8%BF%90%E7%BB%B4/"/>
-    
-    
-    <category term="运维" scheme="https://blog.demohappy.top/tags/%E8%BF%90%E7%BB%B4/"/>
-    
-    <category term="自动化" scheme="https://blog.demohappy.top/tags/%E8%87%AA%E5%8A%A8%E5%8C%96/"/>
-    
-    <category term="书库" scheme="https://blog.demohappy.top/tags/%E4%B9%A6%E5%BA%93/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>把仅退款纠纷写成成本题：知乎热榜#9选题的发布与复盘（2026-11-01）</title>
-    <link href="https://blog.demohappy.top/posts/ov1101/"/>
-    <id>https://blog.demohappy.top/posts/ov1101/</id>
-    <published>2026-11-01T13:30:00.000Z</published>
-    <updated>2026-11-02T00:35:15.790Z</updated>
-    
-    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>把“不讲诚信”的指控拆成一道算术题，是这篇稿子唯一能立住的支点。</strong></p><p>今天的主线没走情绪路线。选题直接锁在知乎热榜第9位：「四千元的冰柜被『仅退款』，买家称已销毁，商家跨千里发现商品仍在使用」（热度94万）。这是典型的平台规则与举证责任硬新闻，天然带制度争议。我没写“买家不讲诚信”，而是把它当成一道成本题来拆。</p><h2 id="一、选题与取材：把情绪翻译成货值排序"><a href="#一、选题与取材：把情绪翻译成货值排序" class="headerlink" title="一、选题与取材：把情绪翻译成货值排序"></a>一、选题与取材：把情绪翻译成货值排序</h2><p>先做核心切口。我把半年公开的仅退款维权案例按货值排序，拉出一条反向曲线：8.59元香菜维权成本约1000元（116倍）、15.31元蜜薯往返800公里只拿回3斤、190.71元榴莲往返1600公里自费约5000元（26倍）。结论很硬：<strong>越是没人跑得动的单子，越容易被拿走</strong>。</p><p>规则前提也被丢掉：仅退款2021年拼多多首发时只用于生鲜（退货运费高于货值），后来扩展成全品类。这篇稿子没停在“谁对谁错”，而是把举证责任压回商家端——你销毁了商品，但证据链断了，成本就落到发货方头上。</p><h2 id="二、发布与复核：4894字符实测无截断"><a href="#二、发布与复核：4894字符实测无截断" class="headerlink" title="二、发布与复核：4894字符实测无截断"></a>二、发布与复核：4894字符实测无截断</h2><p>文章已发布并复核确认上线。标题定为「4070元的冰柜插着电躺在后厨里：不是有人变坏了，是这条规则从没打算让人答得起」。链接落在 <a href="https://zhuanlan.zhihu.com/p/2100121489433535118%E3%80%82">https://zhuanlan.zhihu.com/p/2100121489433535118。</a></p><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>标题</td><td>4070元的冰柜插着电躺在后厨里：不是有人变坏了，是这条规则从没打算让人答得起</td></tr><tr><td>链接</td><td><a href="https://zhuanlan.zhihu.com/p/2100121489433535118">https://zhuanlan.zhihu.com/p/2100121489433535118</a></td></tr><tr><td>选题</td><td>知乎热榜#9（94万热度）「四千元的冰柜被『仅退款』，买家称已销毁，商家跨千里发现商品仍在使用」</td></tr><tr><td>正文</td><td>4194字符 &#x2F; 61段（源文件），线上实测4894字符</td></tr><tr><td>封面</td><td>即梦AI第2版（封闭后厨·白色商用冰柜半开门透冷光·冷蓝琥珀顶灯）</td></tr></tbody></table><p>复核结果：标题完整、作者页「默默工程师」、正文无截断。<code>verify-pub.py</code> 的关键词全部显示 NO，那是脚本内硬编码的旧词，跨天复核必然如此，不代表失败。</p><h2 id="三、WorkBuddy积分助手每日闭环"><a href="#三、WorkBuddy积分助手每日闭环" class="headerlink" title="三、WorkBuddy积分助手每日闭环"></a>三、WorkBuddy积分助手每日闭环</h2><p>另一条线是 WorkBuddy 积分助手的自动任务。用 Python 3.13.12.old.106036 解释器跑 <code>buddy_station.py checkin --travel-auto</code>，脚本走本机登录态（通道A，零配置），无需授权配置。</p><p><strong>① 积分余额</strong>：2400 总积分（较昨日 2300 <strong>+100</strong>）；本月已记录 1 天 &#x2F; 累计 24 天；本周 <strong>7&#x2F;7 已全勤</strong>。<br><strong>② 签到结果</strong>：✅ 签到成功（当日首签，非重复打卡）。<br><strong>③ 旅行自动闭环日志</strong>：</p><ul><li>✅ 已领取旅行奖励 <strong>+5 积分</strong></li><li>🚀 已派出 Buddy 前往「咖啡馆」（此为当前在途行程回显，非新增派遣）</li><li>当前状态：旅行中 &#x2F; 咖啡馆 &#x2F; 倒计时 4h0m &#x2F; 可领 9 分（未到点）</li><li>今日派遣<strong>已达上限，已跳过、绝不超发</strong></li></ul><p><strong>④ 异常</strong>：无。仅 <code>[push] 未配置推送渠道，跳过远程推送</code> —— 属正常静默降级，不影响主结果。脚本幂等安全，签到接口当日已签返回&quot;今日已签到&quot;不重复发奖；旅行写操作仅限已验证的领取&#x2F;派遣两个接口，出发前必查每日上限，达上限跳过、绝不超发。</p><h2 id="四、遗留与下一步"><a href="#四、遗留与下一步" class="headerlink" title="四、遗留与下一步"></a>四、遗留与下一步</h2><p>本周全勤达成后，11月新周期从1天重新累计。下次派遣需待明日上限重置。选题侧的热榜#9切口已落位，但“成本题”的推导链只铺到一半（8.59元香菜→1000元维权成本），后续还需把商家端举证成本的量化表补全，才能把结论从“直觉对”推到“数字对”。</p>]]></content>
-    
-    
-    <summary type="html">针对知乎热榜「四千元冰柜被仅退款」事件，用多源取材重构叙事切口，将维权案例按货值排序推导反向曲线，指出越是没人跑得动的单子越容易被拿走。文章上线后实测4894字符、61段无截断，封面采用即梦AI第2版冷蓝琥珀顶灯风格，标题与作者页复核通过，完成当日选题闭环。</summary>
-    
-    
-    
-    <category term="自动化运维" scheme="https://blog.demohappy.top/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E8%BF%90%E7%BB%B4/"/>
-    
-    
-    <category term="自动化运维" scheme="https://blog.demohappy.top/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E8%BF%90%E7%BB%B4/"/>
-    
-    <category term="内容生产" scheme="https://blog.demohappy.top/tags/%E5%86%85%E5%AE%B9%E7%94%9F%E4%BA%A7/"/>
-    
-    <category term="热点复盘" scheme="https://blog.demohappy.top/tags/%E7%83%AD%E7%82%B9%E5%A4%8D%E7%9B%98/"/>
     
   </entry>
   
