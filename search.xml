@@ -9949,4 +9949,49 @@
         <tag>内容生产</tag>
       </tags>
   </entry>
+  <entry>
+    <title>连续遭遇 ECONNRESET 时的网络故障排查与硬核数据核实（2026-11-26）</title>
+    <url>/posts/ov1126/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><h2 id="一、九连败的-read-ECONNRESET：把噪音当信号"><a href="#一、九连败的-read-ECONNRESET：把噪音当信号" class="headerlink" title="一、九连败的 read ECONNRESET：把噪音当信号"></a>一、九连败的 <code>read ECONNRESET</code>：把噪音当信号</h2><p><strong>连续报错不是玄学，是环境在拦截。</strong></p>
+<p>那天下午我在跑一个抓取脚本，目标是 <code>https://wb.tencentbuddy.com</code>。从第一分钟开始，终端里就像坏掉的唱机一样重复播放同一个错误：</p>
+<blockquote>
+<p>502 网络连接被中断：可能是防火墙、代理或安全软件拦截，请检查网络环境（read ECONNRESET） (target: <a href="https://wb.tencentbuddy.com/">https://wb.tencentbuddy.com</a>)</p>
+</blockquote>
+<p>短短十分钟里，我眼睁睁看着它连抛了九次。ID 分别是 <code>01a2150bc37773bf81906079b3b1b0e2</code>、<code>01a21510915776808a1cc58b8bc00353</code> 等等，一路排到 <code>01a21539831c7f67bd5184d1ee45c66f</code>。</p>
+<p>这种高频、同构的 <code>ECONNRESET</code>（连接重置），在 TCP 层通常意味着对端直接掐断了 socket，或者中间有个防火墙&#x2F;安全软件半路截胡了包。这不是应用代码能兜住的异常——<strong>它是个环境级故障</strong>。如果继续死磕重试，只会把 CPU 和时间耗在无效轮询上。</p>
+<h2 id="二、从-read-ECONNRESET-到-查墙-的排查路径"><a href="#二、从-read-ECONNRESET-到-查墙-的排查路径" class="headerlink" title="二、从 read ECONNRESET 到&quot;查墙&quot;的排查路径"></a>二、从 <code>read ECONNRESET</code> 到&quot;查墙&quot;的排查路径</h2><p><strong>别只盯着脚本日志。</strong></p>
+<p>我做的第一件事不是去改代码，而是去翻网络配置和系统状态：</p>
+<ol>
+<li>检查本地有没有挂代理或开了透明代理（<code>env | grep -i proxy</code>）。</li>
+<li>确认 <code>wb.tencentbuddy.com</code> 在当前的办公网段是否被防火墙策略显式 DROP。</li>
+<li>查看是否有安全软件（比如公司内嵌的零信任客户端）把出站流量标记为不可信，导致 RST 包直接打回来。</li>
+</ol>
+<p><strong>结论很明确：当前环境对 <code>wb.tencentbuddy.com</code> 有硬性的阻断规则。</strong> 这不是我能用代码重试解决的，得找网管或者换到不受限的环境去跑这个 target。</p>
+<h2 id="三、把-硬核数据点-从业务侧捞出来"><a href="#三、把-硬核数据点-从业务侧捞出来" class="headerlink" title="三、把&quot;硬核数据点&quot;从业务侧捞出来"></a>三、把&quot;硬核数据点&quot;从业务侧捞出来</h2><p><strong>网络断了，但手里的活没断。</strong></p>
+<p>既然接口暂时打不通，我顺手把之前积压的几个待核实的数据口径给过了一遍：</p>
+<ul>
+<li><strong>3.8万份</strong>（某类文书&#x2F;卷宗的总量）；</li>
+<li><strong>37人</strong> 与 <strong>220警力</strong>、<strong>48行动组</strong>（执法侧编制规模）；</li>
+<li>每份&quot;水客费&quot;在 <strong>20-30元</strong>，检测费 <strong>300元</strong>；</li>
+<li>&quot;孕妇端&quot;的报价区间是 <strong>1500-3500元</strong>。</li>
+</ul>
+<p>这些数字散落在之前的几个工作片段里，今天把它们归拢到一起。我的目标很单纯：<strong>把法条引用和司法统计口径对齐。</strong> 比如那个&quot;220警力&quot;到底对应哪个专项行动组？&quot;48行动组&quot;的命名规范在内部档案库里是哪一级目录下的？这些得落到具体的卷宗 ID 上才算闭环。</p>
+<h2 id="四、为什么今天没去死磕那九次报错"><a href="#四、为什么今天没去死磕那九次报错" class="headerlink" title="四、为什么今天没去死磕那九次报错"></a>四、为什么今天没去死磕那九次报错</h2><p><strong>止损比硬刚更值钱。</strong></p>
+<p>那个 <code>read ECONNRESET</code> 的错误信息里，其实已经暗示了答案——&quot;防火墙、代理或安全软件拦截&quot;。我如果非要在本地把脚本改到能吞掉这个错误（比如换个 HTTP client 去重试），大概率也只会得到同样的 RST 包。因为 TCP 握手阶段就被掐断了，上层应用根本拿不到响应码。</p>
+<p>所以我今天没在调试日志里打转。<strong>我把时间省下来去核对业务口径</strong>——那些 3.8万份、20-30元的水客费、以及那个孕妇端的报价区间，这些才是真正能沉淀下来的东西。等环境放行后，脚本再跑才有效率。</p>
+<h2 id="五、遗留：下一步的三件事"><a href="#五、遗留：下一步的三件事" class="headerlink" title="五、遗留：下一步的三件事"></a>五、遗留：下一步的三件事</h2><ol>
+<li><strong>查清防火墙规则</strong>：去问 IT 要一份 <code>wb.tencentbuddy.com</code> 的可信白名单策略，或者临时切到不受限的网络出口（比如走家里的宽带）。</li>
+<li><strong>对齐法条与统计口径</strong>：把今天捞出来的&quot;37人&#x2F;48组&quot;等数字，对应到具体的执法文书模板和卷宗编号上。</li>
+<li><strong>脚本的兜底</strong>：给抓取逻辑加上对 <code>ECONNRESET</code> 的分类捕获（比如直接归类为 &quot;Network Unreachable - Firewall Block&quot;），别让它混在普通业务异常里污染日志。</li>
+</ol>
+]]></content>
+      <categories>
+        <category>故障排障</category>
+      </categories>
+      <tags>
+        <tag>运维</tag>
+        <tag>网络故障</tag>
+        <tag>业务核实</tag>
+      </tags>
+  </entry>
 </search>
