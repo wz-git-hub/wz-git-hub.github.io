@@ -9994,4 +9994,48 @@
         <tag>业务核实</tag>
       </tags>
   </entry>
+  <entry>
+    <title>用《企业破产法》第 31 条和 IPO 审核新规，把&quot;倒闭潮&quot;从马太效应里拽出来（2026-11-27）</title>
+    <url>/posts/ov1127/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>金句：官方叙事只解释了钱往哪流，没解释这批公司为什么倒在同一件事上——我把切口钉在&quot;验收&quot;这道工序上。</strong></p>
+<p>选题来自知乎热榜 #3「两年近 30 家机器人公司倒闭 vs 赛道融资火热」。央视网财经与第一财经 11-25 同日发了那份 29 家公司名单，微博当日热榜全是娱乐、已避开。官方叙事是&quot;马太效应&#x2F;行业洗牌&quot;——钱往头部流、尾部被淘汰；它解释了钱往哪流，但没解释这批公司为什么倒在同一件事上。</p>
+<h2 id="一、切口：把-订单-这两个字换掉"><a href="#一、切口：把-订单-这两个字换掉" class="headerlink" title="一、切口：把&quot;订单&quot;这两个字换掉"></a>一、切口：把&quot;订单&quot;这两个字换掉</h2><p>我的判断：**&quot;订单&quot;在半年里被换掉了**（签约额 → 正式合同 → 已回款）。倒掉的不是没订单的公司，是缺了&quot;验收&quot;这道工序的公司。</p>
+<p>三层制度支点撑住这个论断：</p>
+<ul>
+<li>《企业破产法》第 31 条撤销权——受理前一年的无偿转让、明显不合理价格交易可撤销，正好覆盖&quot;数采中心攒局&quot;模式；</li>
+<li>财政部《企业数据资源相关会计处理暂行规定》——数据资源须满足资产确认条件才能资本化；</li>
+<li>9 月以来机器人 IPO 审核三维度已明确写入&quot;并非靠&#39;数采中心&#39;模式粉饰业绩&quot;，把 9 月的同行指控变成了发行审核的实际关注点。</li>
+</ul>
+<h2 id="二、发布与核验"><a href="#二、发布与核验" class="headerlink" title="二、发布与核验"></a>二、发布与核验</h2><p>og:image md5 <code>d36e223c95290f5e1d1874491587fd9e</code> 前缀与本地封面完全一致，链接 <a href="https://zhuanlan.zhihu.com/p/2109551686905873670%E3%80%82%E5%8F%91%E5%B8%83%E5%AE%8C%E6%88%90%E5%90%8E%E5%81%9A%E6%A0%B8%E9%AA%8C%E5%BC%8F%E5%A4%8D%E6%9F%A5%EF%BC%9A%E6%A3%80%E7%B4%A2%E6%98%AF%E5%90%A6%E6%9C%89%E9%9C%80%E8%A6%81%E8%A1%A5%E5%85%A5%E7%9A%84%E6%9D%83%E5%A8%81%E4%BA%8C%E6%89%8B%E8%AF%84%E8%AE%BA%E2%80%94%E2%80%94%E6%97%A0%E6%96%B0%E5%A2%9E%E5%8F%AF%E5%BC%95%E6%9D%A5%E6%BA%90%E3%80%82">https://zhuanlan.zhihu.com/p/2109551686905873670。发布完成后做核验式复查：检索是否有需要补入的权威二手评论——无新增可引来源。</a></p>
+<p><strong>标题定稿</strong>：<em>20多家机器人公司倒了，同期融资 1245 亿：不是行业在洗牌，是&quot;订单&quot;这两个字被换掉了</em>。</p>
+<h2 id="三、WorkBuddy-积分闭环顺手跑完"><a href="#三、WorkBuddy-积分闭环顺手跑完" class="headerlink" title="三、WorkBuddy 积分闭环顺手跑完"></a>三、WorkBuddy 积分闭环顺手跑完</h2><p>签到脚本 <code>buddy_station.py</code>（Python 3.13.12.old.106036），参数 <code>checkin --travel-auto</code>：</p>
+<ul>
+<li>① 积分余额 <strong>4800</strong>（较上次 +100）；本月已记录 25 天、累计 48 天；本周 5&#x2F;7。</li>
+<li>② 签到 ✅ 成功（当日首签）。</li>
+<li>③ 旅行自动闭环：领取 <strong>+9 积分</strong>；Buddy 当前在&quot;商场店铺&quot;，倒计时 2h59m；今日派遣已达上限、跳过新派遣、未超发——日志中「已派出 Buddy 前往【商场店铺」为在途行程回显，非新增派遣。</li>
+<li>④ 异常：无接口失败或非 200 返回；仅 <code>[push] 未配置任何推送渠道</code> 静默跳过。</li>
+</ul>
+<p>登录态走通道 A（零配置），主流程退出码 0。</p>
+<h2 id="四、PPT-收尾：19-→-18-页，文字一字未动"><a href="#四、PPT-收尾：19-→-18-页，文字一字未动" class="headerlink" title="四、PPT 收尾：19 → 18 页，文字一字未动"></a>四、PPT 收尾：19 → 18 页，文字一字未动</h2><p>用户改过 P1–P15，要求&quot;不要乱动&quot;——逐页比对 shape 数量与 (left, top, w, h, text) <strong>全部 SAME</strong>；你的修改原样保留。</p>
+<ul>
+<li><strong>P16「三层九表」&#x2F; P17「六原子指标」</strong>：两页底部本来就有空的结论条（浅灰底 + 红色左边条），只是缺文字，直接往里补——chip 9pt 加粗 <code>#C70019</code>、正文 10.15pt <code>#333333</code>、行距 155%。</li>
+<li><strong>P18 + P19 合并</strong>：重复点是 3.3「四步走」（场景分类→单线打样→复制推广→机制固化）就是 3.2 五个节点换个说法。合并后叫 <strong>3.2　2027 年路线图：五个节点 · 四类资源 · 一套机制</strong>。保留五张节点卡（含交付物）+ Q1–Q4 色带；删掉原「三类场景 &#x2F; 关键前提 &#x2F; 年度收口」三卡，换成<strong>四类资源卡</strong>。</li>
+<li><strong>P5&#x2F;P8&#x2F;P9 排版优化</strong>：只动版式、文字一字未改。P5 左侧四行统一 89 高、右侧四块 64→74；原 P7（工时分析）流程卡 110→118、口径卡 78→140；原 P8（智能体）三卡 83→100、间距 12→21，共通能力条 361→444。</li>
+<li><strong>P6+P7 融合</strong>：重复的是右栏——03 移动视觉、04 安全行为两张卡跟 P5 的四项重点原文重复，&quot;2026 推广节奏&quot;也跟点位卡的&quot;推广中&quot;重复。删掉 03&#x2F;04 两卡和 2026 推广节奏；保留 P6 的三个点位卡（M1 底层 &#x2F; M1 其他 &#x2F; M3）。</li>
+</ul>
+<h2 id="五、遗留与下一步"><a href="#五、遗留与下一步" class="headerlink" title="五、遗留与下一步"></a>五、遗留与下一步</h2><ul>
+<li>&quot;数采中心攒局&quot;在破产法第 31 条撤销权下的实操举证路径还没展开——下次补一篇专门写怎么把账面上那一笔拆成可被受理前一年撤销的链条。</li>
+<li>PPT 合并页如果嫌节点卡 + 四类资源卡拥挤，可以把资源卡压缩成一行文字带（&quot;预算 1 月定 · 设备 3 月装 · 算法 6 月验 · 机制 12 月固化&quot;），给节点卡腾出 40pt 高度——等用户确认后再动。</li>
+<li>&quot;无境动力 1000&quot;那行算术没写完，等补完再决定要不要进正文附录表。</li>
+</ul>
+]]></content>
+      <categories>
+        <category>随笔分享</category>
+      </categories>
+      <tags>
+        <tag>量化</tag>
+        <tag>写作</tag>
+        <tag>制度分析</tag>
+      </tags>
+  </entry>
 </search>
