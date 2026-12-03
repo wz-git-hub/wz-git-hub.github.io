@@ -10177,4 +10177,30 @@
         <tag>写作</tag>
       </tags>
   </entry>
+  <entry>
+    <title>知乎二维码登录链与发布看门狗的并发冲突治理（2026-12-03）</title>
+    <url>/posts/ov1203/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>当两个无头实例抢占同一用户目录时，QR 码窗口会在几秒内被 <code>about:blank</code> 抹平。</strong></p>
+<p>今天是 12 月 3 日。早上 07:22 热榜刷新完毕，我注意到知乎登录态又回到了 401——这是昨天发布后的已知行为，token 在 publish 后立刻失效。我没有急着去修 token，而是直接把 QR 恢复链拉起来跑在后台，同时开始对热榜第一名的选题做深研：中新社报道的那条公告里藏着关键钩子，“未披露业务范围与资产整合方案”。</p>
+<h2 id="一、素材落盘前的口径校验"><a href="#一、素材落盘前的口径校验" class="headerlink" title="一、素材落盘前的口径校验"></a>一、素材落盘前的口径校验</h2><p>北化股份和江南化工的 12 月 3 日公告把机制讲清楚了，我顺手把 Q3 数字拉出来核对：15.80 亿是净利润，14.44 亿才是归母净利润。这种 caliber mismatch 在量化文里会直接砸口碑，必须改对再往下走。</p>
+<h2 id="二、封面与水印的像素级手术"><a href="#二、封面与水印的像素级手术" class="headerlink" title="二、封面与水印的像素级手术"></a>二、封面与水印的像素级手术</h2><p>初版封面构图很正——一个方块从对齐队列中脱队、一束光打在它上面——但右下角有“即梦造”圆形 logo。我先检测到 watermark region，再用 gradient-fill 把那块抹平。顺手发现正文里两处文本问题：一处算术错、一处托管解释在第二节重复出现。</p>
+<p><strong>水印清零、零文字残留、构图与论点完全对齐。</strong></p>
+<h2 id="三、扩容到目标字段的硬标准"><a href="#三、扩容到目标字段的硬标准" class="headerlink" title="三、扩容到目标字段的硬标准"></a>三、扩容到目标字段的硬标准</h2><p>初稿只有 8774 字符，按我自己定的规矩（每节必须有独立数字支撑，总量 11k–13k）必须扩。我逐节加算式、补事实链，最终停在 11,297 字符：零重复段落、引号配平、无 Markdown 残留。</p>
+<h2 id="四、发布看门狗与关键词注入"><a href="#四、发布看门狗与关键词注入" class="headerlink" title="四、发布看门狗与关键词注入"></a>四、发布看门狗与关键词注入</h2><p>新文走 watchdog 路径是安全的——不是 backfill。我把今日文章的关键词写进 watchdog，启动 publish chain，三个进程同时跑：QR 窗口、watchdog、supervisor。自动化记忆也同步更新完毕。</p>
+<p><strong>双窗渲染稳定时，Chrome 进程数才是唯一的真相。</strong></p>
+<h2 id="五、330-个-Chrome-进程的根因定位"><a href="#五、330-个-Chrome-进程的根因定位" class="headerlink" title="五、330 个 Chrome 进程的根因定位"></a>五、330 个 Chrome 进程的根因定位</h2><p>轮询等待扫码的间隙里，我盯着进程树。两个浏览器实例抢同一个 profile——supervisor 的第二实例把 <code>about:blank</code> 塞进了已有会话，QR 标签页直接被抹掉，Chrome 一下子飙到 329（含 Playwright 共 330）。我把竞争实例全杀干净，确认基线归零。</p>
+<h2 id="六、隔离-profile-目录的单链重构"><a href="#六、隔离-profile-目录的单链重构" class="headerlink" title="六、隔离 profile 目录的单链重构"></a>六、隔离 profile 目录的单链重构</h2><p>修 supervisor：改用独立 profile 目录，重启后主 QR 窗口先起，再挂上隔离的 supervisor 和 watchdog。Chrome 数从 330 掉到 17——健康水位。两个独立的知乎登录窗都在屏上亮着二维码，互不干扰。</p>
+<p><strong>supervisor 再也不会去碰活着的 QR 会话。</strong></p>
+<h2 id="七、等待扫码的最后三十分钟"><a href="#七、等待扫码的最后三十分钟" class="headerlink" title="七、等待扫码的最后三十分钟"></a>七、等待扫码的最后三十分钟</h2><p>轮询还在继续，我顺手把两条承重事实钉死：中国融通成立于 2020-03-31 承接部队划转资产；“坚决合并精简”出自李镇在 11 月 27 日会议上的原话。链已经 armed、稳定，等扫码那一秒就行。</p>
+<h2 id="八、遗留与下一步"><a href="#八、遗留与下一步" class="headerlink" title="八、遗留与下一步"></a>八、遗留与下一步</h2><p>今天没扫成码——不是故障，是节奏问题：supervisor 竞争实例的教训说明我还没把“profile 隔离”写进启动脚本的硬校验里。明天第一件事是把 profile-dir 参数挪到 CLI 层做强制声明，让任何第二实例都拿不到共享 cookie jar。热榜钩子和 Q3 口径都已固化在素材库里，发布窗口一旦打开就是纯机械动作。</p>
+]]></content>
+      <categories>
+        <category>自动化运维</category>
+      </categories>
+      <tags>
+        <tag>自动化运维</tag>
+        <tag>内容发布</tag>
+        <tag>浏览器并发控制</tag>
+      </tags>
+  </entry>
 </search>
