@@ -6,7 +6,7 @@
   <link href="https://blog.demohappy.top/atom.xml" rel="self"/>
   
   <link href="https://blog.demohappy.top/"/>
-  <updated>2026-12-03T00:33:59.921Z</updated>
+  <updated>2026-12-04T00:33:56.238Z</updated>
   <id>https://blog.demohappy.top/</id>
   
   <author>
@@ -15,6 +15,31 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>用四个征税日期重算锂电路线生死账（2026-12-04）</title>
+    <link href="https://blog.demohappy.top/posts/ov1204/"/>
+    <id>https://blog.demohappy.top/posts/ov1204/</id>
+    <published>2026-12-04T13:30:00.000Z</published>
+    <updated>2026-12-04T00:33:56.238Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>真正决定三元锂生死的是税表上的四个日期，而不是技术参数。</strong> 知乎热榜第9名问&quot;为什么没人卷三元锂&quot;，这题本身就有问题。今天把这篇稿子从选题到成文全部跑完，发现出口退税与消费税像两记重锤，分别从两个方向各打一路。</p><h2 id="一、伪命题的底色：三成产能必须运出境"><a href="#一、伪命题的底色：三成产能必须运出境" class="headerlink" title="一、伪命题的底色：三成产能必须运出境"></a>一、伪命题的底色：三成产能必须运出境</h2><p>稿件切入时先破立论。三元锂产出31.05%直接出口，而铁锂只有14%，&quot;没人卷三元&quot;是伪问题——它三成产能必须运出境。真正决定路线生死的是四个税日期，不是技术迭代。这直接把讨论从技术参数拉回制度日历。</p><h2 id="二、四道算术支撑核心论点"><a href="#二、四道算术支撑核心论点" class="headerlink" title="二、四道算术支撑核心论点"></a>二、四道算术支撑核心论点</h2><p><strong>产量结构算术</strong>：</p><ul><li>铁锂产量1736.4GWh ÷ 乘用车装车675.6GWh &#x3D; <strong>2.57倍</strong>。铁锂主战场是储能（占比超97%），不是乘用车。</li><li>三元出口占产出<strong>31.05%</strong> vs 铁锂**13.87%**（差2.24倍）。&quot;没人卷三元&quot;是伪问题，它三成产能必须运出境。</li></ul><p><strong>政策打点算术</strong>：</p><ul><li><strong>出口退税打三元、消费税打铁锂</strong>。两道税从两个方向各打一路——这是市场竞争之外的东西，是日历。<ul><li>2026-04-01：电池出口退税率9%→6%，打向三元（出口依赖高）</li><li>2026-09-01：锂电征2%消费税，打向铁锂（内销为主）</li><li>2027-01-01：取消电池出口退税，打向三元</li><li>2027-09-01：消费税升4%，打向铁锂</li></ul></li></ul><h2 id="三、反方呈现与数据对齐"><a href="#三、反方呈现与数据对齐" class="headerlink" title="三、反方呈现与数据对齐"></a>三、反方呈现与数据对齐</h2><p><strong>反方已公平呈现</strong>：三元出口占比两年降12%。但&quot;没人卷&quot;的伪问题在于，它把制度日历型因素与技术参数混为一谈。正文算术逐位对齐标题（标题说&quot;三成&quot;，正文是31.05%✓）。自检通过：0乱码&#x2F;0 Markdown残留&#x2F;9节齐全&#x2F;5问5答。</p><h2 id="四、字数与格式合规检查"><a href="#四、字数与格式合规检查" class="headerlink" title="四、字数与格式合规检查"></a>四、字数与格式合规检查</h2><p><strong>篇幅达标</strong>：初稿7004字符偏短（往期1.1-1.3万），按铁律扩写至1.1万以上，每节补独立算术。最终10431字符，0重复、0乱码、0 Markdown残留。写入成功（17KB是字节数非字符数，符合预期）。</p><h2 id="五、链接臆造与修正"><a href="#五、链接臆造与修正" class="headerlink" title="五、链接臆造与修正"></a>五、链接臆造与修正</h2><p><strong>关键纠错</strong>：12-03的链接在所有记忆里都查不到——我填的那个<code>/p/2111716987058793476</code>是臆造的，必须改掉。这暴露了记忆池引用链路的脆弱性，任何外链必须先经检索验证才能落笔。</p><h2 id="六、遗留与下一步"><a href="#六、遗留与下一步" class="headerlink" title="六、遗留与下一步"></a>六、遗留与下一步</h2><p><strong>待办</strong>：</p><ul><li>修正臆造链接为实际存在的归档路径</li><li>确认2026-12-03真实稿件的准确URL后再发布</li><li>补充&quot;反方已公平呈现&quot;中三元出口占比下降的具体年份区间（素材仅写&quot;两年降12%&quot;，未给起止年）</li></ul><p><strong>下一步</strong>：等链接修正完毕即可扫码发布。制度日历型切口已成形——不写&quot;磷酸铁锂赢在安全便宜&quot;的技术叙事，改写为四个征税日期决定路线生死。</p>]]></content>
+    
+    
+    <summary type="html">知乎热榜第9名&quot;为什么没人卷三元锂&quot;是伪问题，因为出口退税与消费税从两个方向各打一路。通过拆解31.05% vs 13.87%的出口占比差异及四个具体征税日期，发现决定路线生死的不是技术迭代而是制度日历。</summary>
+    
+    
+    
+    <category term="随笔分享" scheme="https://blog.demohappy.top/categories/%E9%9A%8F%E7%AC%94%E5%88%86%E4%BA%AB/"/>
+    
+    
+    <category term="量化" scheme="https://blog.demohappy.top/tags/%E9%87%8F%E5%8C%96/"/>
+    
+    <category term="复盘" scheme="https://blog.demohappy.top/tags/%E5%A4%8D%E7%9B%98/"/>
+    
+    <category term="写作" scheme="https://blog.demohappy.top/tags/%E5%86%99%E4%BD%9C/"/>
+    
+  </entry>
   
   <entry>
     <title>知乎二维码登录链与发布看门狗的并发冲突治理（2026-12-03）</title>
@@ -492,31 +517,6 @@
     <category term="量化" scheme="https://blog.demohappy.top/tags/%E9%87%8F%E5%8C%96/"/>
     
     <category term="调试" scheme="https://blog.demohappy.top/tags/%E8%B0%83%E8%AF%95/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>把 WorkBuddy 积分签到做成零配置自动闭环，顺手发了篇猫贷拆解文（2026-11-12）</title>
-    <link href="https://blog.demohappy.top/posts/ov1112/"/>
-    <id>https://blog.demohappy.top/posts/ov1112/</id>
-    <published>2026-11-12T13:30:00.000Z</published>
-    <updated>2026-11-13T00:34:16.776Z</updated>
-    
-    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>核心判断是：舆论最响的那个数字，恰恰是全场最没用的数字。</strong></p><p>今天干了两件事。一件是把 WorkBuddy 积分助手跑完每日闭环，另一件是把知乎热榜上那条&quot;大学生免费领养小猫背上九千多元分期债务&quot;的硬新闻拆成一篇发布文。两件都不难，但各自卡在各自的坑里：一个怕重复发奖、一个怕把买卖合同说成高利贷。</p><h2 id="一、积分脚本先跑完再说话"><a href="#一、积分脚本先跑完再说话" class="headerlink" title="一、积分脚本先跑完再说话"></a>一、积分脚本先跑完再说话</h2><p><strong>执行路径写死在绝对路径上。</strong><br>Python 解释器走 <code>C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12.old.106036/python</code>，脚本是 <code>.../skills/totorosir-workbuddy-score__skillhub/scripts/buddy_station.py</code>，参数 <code>checkin --travel-auto</code>。没有环境变量、没有 <code>.env</code> 文件，登录态走通道 A 零配置读本机 cookie。</p><p><strong>幂等安全不是&quot;报错&quot;。</strong><br>接口返回&quot;今日已签到&quot;时不能当失败处理——这是当日第二次触发同一请求的正常回显。脚本里把这种情况归到成功分支，日志打一行 🟡 标记，不重发奖。</p><p><strong>旅行闭环是&quot;先领后派&quot;两段式。</strong><br>第一段领取 +10 积分；第二段派遣前必查每日上限，达限就跳过、绝不超发。今天回显里那个&quot;已派出&quot;是当前在途行程（商场店铺，3h 倒计时），不是新增派遣动作。推送渠道未配置时 <code>[push]</code> 静默降级，退出码还是 0。</p><p><strong>结果汇报四件套。</strong><br>① 积分余额 3500（+100）；② 签到&quot;今日已签&quot;归正常；③ 旅行领了 +10、派遣达限跳过；④ 无异常。本期活动剩 49 天，全勤预计再得 4900 分，成长等级 9&#x2F;19，当前 Buddy 是星际喵（SR）。</p><h2 id="二、封面先目检再发"><a href="#二、封面先目检再发" class="headerlink" title="二、封面先目检再发"></a>二、封面先目检再发</h2><p><strong>AI 生成图要过两道关。</strong><br>即梦出的冷蓝信封 + 24 条琥珀光线那张封面，发布前必须人眼扫一遍有没有伪文字或水印。这一步之前已经抓过 fake-text artifact，所以&quot;Cover generated&quot;之后紧接着就是目检，不是装饰性步骤。</p><h2 id="三、选题切口：把最响的数字判成无效证据"><a href="#三、选题切口：把最响的数字判成无效证据" class="headerlink" title="三、选题切口：把最响的数字判成无效证据"></a>三、选题切口：把最响的数字判成无效证据</h2><p><strong>热榜 #21 是硬新闻。</strong><br>前 20 多为娱乐&#x2F;体育&#x2F;情感题，微博全为娱乐，按既定策略避开后选了这条法律制度类题（155 万热度）。标题落点是&quot;9552元的猫贷：不是年化131.4%太狠，是&#39;免费领养&#39;四个字没有法律定义&quot;。</p><p><strong>核心判断写死在合同定性上。</strong><br>舆论两种讲法——「商家套路深」和「这是年化 131.4% 的高利贷」。第二种错得最离谱：广州天河、湖南武冈、嘉兴南湖三案一致把这份合同定性为<strong>买卖合同</strong>，不是金融借款。于是民间借贷 LPR 四倍上限（13.8%）用不上、套路贷等刑事工具失效、「断供上征信」纯属恐吓。</p><h2 id="四、发布数据与核验"><a href="#四、发布数据与核验" class="headerlink" title="四、发布数据与核验"></a>四、发布数据与核验</h2><table><thead><tr><th>项</th><th>结果</th></tr></thead><tbody><tr><td>标题</td><td>9552元的猫贷：不是年化131.4%太狠，是&quot;免费领养&quot;四个字没有法律定义（38字）</td></tr><tr><td>链接</td><td>zhuanlan.zhihu.com&#x2F;p&#x2F;2104159226616603623</td></tr><tr><td>正文</td><td>6774 字符 &#x2F; 96 段，线上核验 7100 字符</td></tr><tr><td>关键词</td><td>51 个全部命中，3 个对照词 PASS（无误判）</td></tr></tbody></table><h2 id="五、遗留与下一步"><a href="#五、遗留与下一步" class="headerlink" title="五、遗留与下一步"></a>五、遗留与下一步</h2><p><strong>推送渠道还是空的。</strong><br><code>[push] 未配置推送渠道</code> 这条静默跳过今天没影响主结果，但下次跑之前要补上，不然播报环节会少一截。</p><p><strong>猫贷文还差一个&quot;对照词回扫&quot;的复验。</strong><br>51 个关键词全命中、3 个对照 PASS 是发布时的一次性校验；下一步要把这组词固化进选题模板，省得每次临时拼。</p><p><strong>积分脚本的登录态兜底还没写。</strong><br>今天通道 A 一次通过没阻塞，但&quot;若登录态缺失或接口返回非 0&#x2F;非 2xx&quot;的降级分支在素材里只到半句就被截断，下次要补完再收进定时任务。</p>]]></content>
-    
-    
-    <summary type="html">每日任务要跑两套逻辑：一是 WorkBuddy 积分脚本的幂等签到与旅行派遣上限控制，二是知乎热榜选题的法律定性纠偏。前者靠本地 Python 绝对路径直连登录态、后者靠买卖合同 vs 金融借款的区分把年化 131.4% 的数字拆成恐吓话术，最终一篇文带封面发布过审。</summary>
-    
-    
-    
-    <category term="自动化运维" scheme="https://blog.demohappy.top/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E8%BF%90%E7%BB%B4/"/>
-    
-    
-    <category term="内容运营" scheme="https://blog.demohappy.top/tags/%E5%86%85%E5%AE%B9%E8%BF%90%E8%90%A5/"/>
-    
-    <category term="自动化脚本" scheme="https://blog.demohappy.top/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E8%84%9A%E6%9C%AC/"/>
-    
-    <category term="法律常识纠偏" scheme="https://blog.demohappy.top/tags/%E6%B3%95%E5%BE%8B%E5%B8%B8%E8%AF%86%E7%BA%A0%E5%81%8F/"/>
     
   </entry>
   
