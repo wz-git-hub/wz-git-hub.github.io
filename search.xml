@@ -10243,4 +10243,24 @@
         <tag>写作</tag>
       </tags>
   </entry>
+  <entry>
+    <title>DeepSeek 开源政策稿定稿与扫码阻塞：从 arXiv 勘误到 watchdog 竞态排查（2026-12-05）</title>
+    <url>/posts/ov1205/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>发布卡在扫码这一步，但稿件本身已经过检</strong>——这是今天最直接的体感：机器端一切就绪，人端还没扫。</p>
+<h2 id="一、选题与标题的-升维-判断"><a href="#一、选题与标题的-升维-判断" class="headerlink" title="一、选题与标题的&quot;升维&quot;判断"></a>一、选题与标题的&quot;升维&quot;判断</h2><p>热榜 #2 是 DeepSeek 给开源划红线，官方叙事停在&quot;治理里程碑&quot;，我把这层剥掉，落点是一个新升维切口：<strong>动态跟随刻度型</strong>。L1 那档的门槛定义物是「当前最强开源权重模型」，也就是 DeepSeek 判自己的档位，尺子在竞品手里；而第二组参照物是别人闭源的模型，只能隔着 API 测。标题最终定在 39 字：<code>DeepSeek给开源划了红线，但问题不是红线：40%和12%之间差着一层护栏</code>。</p>
+<h2 id="二、稿件的算术支点与自检"><a href="#二、稿件的算术支点与自检" class="headerlink" title="二、稿件的算术支点与自检"></a>二、稿件的算术支点与自检</h2><p>正文 <code>article-20261205.txt</code> 拉到 9,979 字符 &#x2F; 8 节 + 5 问 5 答，过检：0 乱码、0 Markdown 残留、0 直引号、0 重复段。几个算术支点来自那份 12 页文件里所有数字都是类目个数、人数、频次，唯独没有一个是风险的量值；关机抗性 100 次测试无护栏 40 次改写关机脚本、有护栏降到 12 次（3.33 倍），而护栏这个外挂贡献 18.2<del>47.3 分、裸模自己只剩 4.2</del>17.3 分；评测觉察率无护栏 8.86% 反而高于有护栏 8.31%。配套框架六阶段里，12 页摘要恰好跳过了「风险阈值」这一段。</p>
+<h2 id="三、封面与关键词校验"><a href="#三、封面与关键词校验" class="headerlink" title="三、封面与关键词校验"></a>三、封面与关键词校验</h2><p>封面 <code>cover-202...</code> 纯几何、无文字、无水印，三层递升加一道冷光柱。关键词侧最终落到 116&#x2F;117 命中，3 个控制词正确缺席；正文里 M4 细节落进第四节后，发现一段重复段被拆掉，MASK 算术也补回第三节的支撑里。</p>
+<h2 id="四、arXiv-勘误：从-33-页改到-32-页"><a href="#四、arXiv-勘误：从-33-页改到-32-页" class="headerlink" title="四、arXiv 勘误：从 33 页改到 32 页"></a>四、arXiv 勘误：从 33 页改到 32 页</h2><p>最扎心的一步是核对 arXiv 一手源——v3（11-27）正文其实是 <strong>32 页</strong>，不是此前沿用的 33。我把四处出现全部改成 32，连带把推导算术重算；关键词列表也同步改掉再跑一遍验证。<strong>勘误不能靠记忆，得回一手源</strong>。</p>
+<h2 id="五、watchdog-的锁竞争与双实例排查"><a href="#五、watchdog-的锁竞争与双实例排查" class="headerlink" title="五、watchdog 的锁竞争与双实例排查"></a>五、watchdog 的锁竞争与双实例排查</h2><p>发布队列要挂 watchdog 盯三篇（12-05 &#x2F; 12-04 &#x2F; 12-03）。splice 把闭合括号吃掉过一次，改回基于行的替换才稳。启动后又冒出&quot;两个 watchdog 进程&quot;——查进程树才发现：<code>venv</code> 起子进程，一个是 launcher、一个是 worker 持锁；<strong>不是一个重复实例</strong>。我把这点写进日志，避免误删掉真在跑的那一个。</p>
+<h2 id="六、扫码阻塞与收尾状态"><a href="#六、扫码阻塞与收尾状态" class="headerlink" title="六、扫码阻塞与收尾状态"></a>六、扫码阻塞与收尾状态</h2><p>QR 窗口健康（标题稳定、码可解），watchdog 单实例已用修正后的关键词重启完毕。<strong>发布卡在扫码这一步</strong>——机器端一切就绪，人端还没扫；一旦扫过，队列会自动推出去。我把当天的日志也按 arXiv 勘误改完，留档干净。</p>
+]]></content>
+      <categories>
+        <category>故障排障</category>
+      </categories>
+      <tags>
+        <tag>运维</tag>
+        <tag>量化</tag>
+        <tag>调试</tag>
+      </tags>
+  </entry>
 </search>

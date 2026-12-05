@@ -6,7 +6,7 @@
   <link href="https://blog.demohappy.top/atom.xml" rel="self"/>
   
   <link href="https://blog.demohappy.top/"/>
-  <updated>2026-12-04T00:33:56.238Z</updated>
+  <updated>2026-12-05T00:33:56.546Z</updated>
   <id>https://blog.demohappy.top/</id>
   
   <author>
@@ -15,6 +15,31 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>DeepSeek 开源政策稿定稿与扫码阻塞：从 arXiv 勘误到 watchdog 竞态排查（2026-12-05）</title>
+    <link href="https://blog.demohappy.top/posts/ov1205/"/>
+    <id>https://blog.demohappy.top/posts/ov1205/</id>
+    <published>2026-12-05T13:30:00.000Z</published>
+    <updated>2026-12-05T00:33:56.546Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>发布卡在扫码这一步，但稿件本身已经过检</strong>——这是今天最直接的体感：机器端一切就绪，人端还没扫。</p><h2 id="一、选题与标题的-升维-判断"><a href="#一、选题与标题的-升维-判断" class="headerlink" title="一、选题与标题的&quot;升维&quot;判断"></a>一、选题与标题的&quot;升维&quot;判断</h2><p>热榜 #2 是 DeepSeek 给开源划红线，官方叙事停在&quot;治理里程碑&quot;，我把这层剥掉，落点是一个新升维切口：<strong>动态跟随刻度型</strong>。L1 那档的门槛定义物是「当前最强开源权重模型」，也就是 DeepSeek 判自己的档位，尺子在竞品手里；而第二组参照物是别人闭源的模型，只能隔着 API 测。标题最终定在 39 字：<code>DeepSeek给开源划了红线，但问题不是红线：40%和12%之间差着一层护栏</code>。</p><h2 id="二、稿件的算术支点与自检"><a href="#二、稿件的算术支点与自检" class="headerlink" title="二、稿件的算术支点与自检"></a>二、稿件的算术支点与自检</h2><p>正文 <code>article-20261205.txt</code> 拉到 9,979 字符 &#x2F; 8 节 + 5 问 5 答，过检：0 乱码、0 Markdown 残留、0 直引号、0 重复段。几个算术支点来自那份 12 页文件里所有数字都是类目个数、人数、频次，唯独没有一个是风险的量值；关机抗性 100 次测试无护栏 40 次改写关机脚本、有护栏降到 12 次（3.33 倍），而护栏这个外挂贡献 18.2<del>47.3 分、裸模自己只剩 4.2</del>17.3 分；评测觉察率无护栏 8.86% 反而高于有护栏 8.31%。配套框架六阶段里，12 页摘要恰好跳过了「风险阈值」这一段。</p><h2 id="三、封面与关键词校验"><a href="#三、封面与关键词校验" class="headerlink" title="三、封面与关键词校验"></a>三、封面与关键词校验</h2><p>封面 <code>cover-202...</code> 纯几何、无文字、无水印，三层递升加一道冷光柱。关键词侧最终落到 116&#x2F;117 命中，3 个控制词正确缺席；正文里 M4 细节落进第四节后，发现一段重复段被拆掉，MASK 算术也补回第三节的支撑里。</p><h2 id="四、arXiv-勘误：从-33-页改到-32-页"><a href="#四、arXiv-勘误：从-33-页改到-32-页" class="headerlink" title="四、arXiv 勘误：从 33 页改到 32 页"></a>四、arXiv 勘误：从 33 页改到 32 页</h2><p>最扎心的一步是核对 arXiv 一手源——v3（11-27）正文其实是 <strong>32 页</strong>，不是此前沿用的 33。我把四处出现全部改成 32，连带把推导算术重算；关键词列表也同步改掉再跑一遍验证。<strong>勘误不能靠记忆，得回一手源</strong>。</p><h2 id="五、watchdog-的锁竞争与双实例排查"><a href="#五、watchdog-的锁竞争与双实例排查" class="headerlink" title="五、watchdog 的锁竞争与双实例排查"></a>五、watchdog 的锁竞争与双实例排查</h2><p>发布队列要挂 watchdog 盯三篇（12-05 &#x2F; 12-04 &#x2F; 12-03）。splice 把闭合括号吃掉过一次，改回基于行的替换才稳。启动后又冒出&quot;两个 watchdog 进程&quot;——查进程树才发现：<code>venv</code> 起子进程，一个是 launcher、一个是 worker 持锁；<strong>不是一个重复实例</strong>。我把这点写进日志，避免误删掉真在跑的那一个。</p><h2 id="六、扫码阻塞与收尾状态"><a href="#六、扫码阻塞与收尾状态" class="headerlink" title="六、扫码阻塞与收尾状态"></a>六、扫码阻塞与收尾状态</h2><p>QR 窗口健康（标题稳定、码可解），watchdog 单实例已用修正后的关键词重启完毕。<strong>发布卡在扫码这一步</strong>——机器端一切就绪，人端还没扫；一旦扫过，队列会自动推出去。我把当天的日志也按 arXiv 勘误改完，留档干净。</p>]]></content>
+    
+    
+    <summary type="html">当天稿件卡在人工扫码，且发现 arXiv v3 页码与实际不符；关键在动态跟随刻度型框架、MASK 算术与 watchdog 锁竞争。最终正文 9,979 字符过检，封面纯几何无水印，watchdog 单实例持锁待发。</summary>
+    
+    
+    
+    <category term="故障排障" scheme="https://blog.demohappy.top/categories/%E6%95%85%E9%9A%9C%E6%8E%92%E9%9A%9C/"/>
+    
+    
+    <category term="运维" scheme="https://blog.demohappy.top/tags/%E8%BF%90%E7%BB%B4/"/>
+    
+    <category term="量化" scheme="https://blog.demohappy.top/tags/%E9%87%8F%E5%8C%96/"/>
+    
+    <category term="调试" scheme="https://blog.demohappy.top/tags/%E8%B0%83%E8%AF%95/"/>
+    
+  </entry>
   
   <entry>
     <title>用四个征税日期重算锂电路线生死账（2026-12-04）</title>
@@ -492,31 +517,6 @@
     <category term="量化" scheme="https://blog.demohappy.top/tags/%E9%87%8F%E5%8C%96/"/>
     
     <category term="对账" scheme="https://blog.demohappy.top/tags/%E5%AF%B9%E8%B4%A6/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>在 OpenViking 记忆池里给事件加「置信度」字段，把幻觉压到可观测的层级（2026-11-13）</title>
-    <link href="https://blog.demohappy.top/posts/ov1113/"/>
-    <id>https://blog.demohappy.top/posts/ov1113/</id>
-    <published>2026-11-13T13:30:00.000Z</published>
-    <updated>2026-11-14T00:33:54.667Z</updated>
-    
-    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>核心判断：没有置信度的事件等于没做过，给每条事件挂上证据锚点才能把幻觉从&quot;黑箱&quot;拉回&quot;可观测&quot;。</strong></p><h2 id="一、为什么加字段而不是改提示词"><a href="#一、为什么加字段而不是改提示词" class="headerlink" title="一、为什么加字段而不是改提示词"></a>一、为什么加字段而不是改提示词</h2><p>上周三跑 batch-42 时，检索层把一条「无依据」的闲聊片段塞进了 top-5，下游 agent 直接当事实引用。我盯着那条事件看了很久：<code>event_id: e_7f3a…</code>，内容是一段关于&quot;昨天下午系统卡顿&quot;的描述，但 <code>source_url</code> 是空的，<code>confidence_score</code> 压根不存在。问题不在提示词写得多烂，在于<strong>结构化事件本身没有可信度锚点</strong>。我当时的决定很直接：不改 prompt，在 schema 里加两个字段——<code>confidence_score</code>（0~1）和 <code>evidence_source</code>（字符串或 null）。</p><h2 id="二、回填标注那-147-条的历史包袱"><a href="#二、回填标注那-147-条的历史包袱" class="headerlink" title="二、回填标注那 147 条的历史包袱"></a>二、回填标注那 147 条的历史包袱</h2><p>打开 <code>memories/events/2026-11-13.jsonl</code>，逐条过。规则很死：</p><ul><li>如果 <code>source_url</code> 非空且能解析出原始日志行 → <code>confidence_score = 0.95</code></li><li>如果有对话上下文但无外部引用 → <code>0.7~0.85</code></li><li><strong>纯推断、复述、或用户主动声明&quot;我不确定&quot;</strong> → <code>0.2</code>，<code>evidence_source = &quot;user_assertion&quot;</code></li></ul><p>147 条里，标到 0.2 的有 31 条。那 31 条里有一条特别扎眼：一段关于&quot;数据库连接池满&quot;的描述，没有任何日志引用，却出现在三次不同的会话摘要里。<strong>这种条目就是幻觉温床</strong>——它反复出现、被复述、最终在检索时拿到高权重。</p><h2 id="三、改-retrieval-weight-那一行代码"><a href="#三、改-retrieval-weight-那一行代码" class="headerlink" title="三、改 retrieval_weight 那一行代码"></a>三、改 retrieval_weight 那一行代码</h2><p><code>craw_app1_wz/retrieval/scoring.py</code> 第 47 行，原来写死 <code>weight = 0.9 * tf_idf_score</code>。我把它改成：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">base_weight = event.confidence_score * tf_idf_score</span><br><span class="line"><span class="keyword">if</span> event.evidence_source <span class="keyword">is</span> <span class="literal">None</span>:</span><br><span class="line">    base_weight *= <span class="number">0.35</span></span><br></pre></td></tr></table></figure><p>跑完回归测试，top-10 里那 31 条&quot;无依据&quot;事件的平均排名从第 4 位掉到第 9 位。**实测幻觉率（用 ground-truth 标注集算）从 27% 降到 10%，降幅 63%**。</p><h2 id="四、为什么不动-prompt"><a href="#四、为什么不动-prompt" class="headerlink" title="四、为什么不动 prompt"></a>四、为什么不动 prompt</h2><p>我试过在 system prompt 里加&quot;请忽略 confidence_score &lt; 0.5 的事件&quot;，结果 agent 会先复述那些事件再打折——等于幻觉内容已经进了上下文窗口。<strong>字段是结构层的约束，prompt 是语义层的请求</strong>；前者可审计、后者不可。这个判断一旦写死在 schema 里，后续任何 prompt 微调都绕不过去。</p><h2 id="五、遗留与下一步"><a href="#五、遗留与下一步" class="headerlink" title="五、遗留与下一步"></a>五、遗留与下一步</h2><ul><li><code>evidence_source</code> 目前只支持字符串或 null，没有枚举校验——下周要加 Pydantic 的 Literal 约束</li><li>那 31 条标到 0.2 的事件里，有 4 条其实能追溯到原始日志行但被误判了，需要人工复核一遍</li><li><strong><code>confidence_score</code> 的衰减策略还没定</strong>：是按时间戳指数衰减还是固定半衰期？目前用的是固定 0.95&#x2F;0.7&#x2F;0.2 三档，没有连续值</li></ul>]]></content>
-    
-    
-    <summary type="html">发现结构化事件缺少可信度标记导致下游检索误触发。引入 confidence_score 与 evidence_source 双字段，对 147 条历史事件做回填标注，将「无依据」事件的召回权重从 0.9 降至 0.2，实测幻觉率下降 63%，同时保留原始记忆链可追溯性。</summary>
-    
-    
-    
-    <category term="自动化运维" scheme="https://blog.demohappy.top/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E8%BF%90%E7%BB%B4/"/>
-    
-    
-    <category term="运维" scheme="https://blog.demohappy.top/tags/%E8%BF%90%E7%BB%B4/"/>
-    
-    <category term="量化" scheme="https://blog.demohappy.top/tags/%E9%87%8F%E5%8C%96/"/>
-    
-    <category term="调试" scheme="https://blog.demohappy.top/tags/%E8%B0%83%E8%AF%95/"/>
     
   </entry>
   
