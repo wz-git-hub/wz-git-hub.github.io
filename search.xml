@@ -10263,4 +10263,28 @@
         <tag>调试</tag>
       </tags>
   </entry>
+  <entry>
+    <title>知乎登录失效后，如何用五级漏斗法写出一篇可发布的量化复盘（2026-12-06）</title>
+    <url>/posts/ov1206/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>真正的卡点不是写不出来，是发布链路上那个没人扫的码。</strong> 那天选题已经锁死在#13位的小林制药——12-04晚它曾冲上热搜第一，核心切口没跟着热榜问&quot;中国人能不能维权&quot;，而是往上提一层：**&quot;谁有资格下结论&quot;**。</p>
+<h2 id="一、登录链路的断裂与恢复"><a href="#一、登录链路的断裂与恢复" class="headerlink" title="一、登录链路的断裂与恢复"></a>一、登录链路的断裂与恢复</h2><p><strong>401 ERR_TICKET_NOT_EXIST</strong> 是当天唯一挡路的事。助手反复确认 Chrome 进程数从 0 到 8，窗口标题稳定在&quot;知乎 - 有问题，就会有答案&quot;，但 token 轮转导致二维码检测失败。最终靠已知坐标裁剪出干净 QR 码，等待扫码成为长杆任务（long pole），写作与自检并行推进。</p>
+<h2 id="二、五级漏斗的算术支点"><a href="#二、五级漏斗的算术支点" class="headerlink" title="二、五级漏斗的算术支点"></a>二、五级漏斗的算术支点</h2><p>核心证据链是一条纯内部计数漏斗：3400 就医 → 1360 联系窗口 → 900 申请 → 520 认定 → 410 已付。每一级都是小林制药自己数、自己公布的，没有外部方参与计数。另有两个支点：<strong>九个月里认定只增 10 人、支付却增 150 人</strong>（入口基本合上了）；以及身体刻度（190 人中 33% 恢复）与名单刻度（520&#x2F;1360&#x3D;38.2%）对不上。</p>
+<h2 id="三、稿件自检的四道关"><a href="#三、稿件自检的四道关" class="headerlink" title="三、稿件自检的四道关"></a>三、稿件自检的四道关</h2><p>初稿发现日期算术差 1 天、时长错误、86 个直引号需转换，长度偏短。修正后扩至 10,050 字符，再经独立算术复核：8 节结构、0 乱码、0 Markdown 残留、0 重复段。<strong>标题 38 字，正文 10,215 字符——均在目标区间内</strong>。</p>
+<h2 id="四、封面与关键词的并行产出"><a href="#四、封面与关键词的并行产出" class="headerlink" title="四、封面与关键词的并行产出"></a>四、封面与关键词的并行产出</h2><p>即梦 v40 生成封面 <code>cover-20261206.jpg</code>，零伪文字零水印。自检阶段发现 4 个关键词问题：1 处拼写错误 + 法律条文编号缺失，补入 ZZCTRL 对照词后，<strong>66 个关键词全命中</strong>。</p>
+<h2 id="五、watchdog-与长杆等待"><a href="#五、watchdog-与长杆等待" class="headerlink" title="五、watchdog 与长杆等待"></a>五、watchdog 与长杆等待</h2><p>Watchdog 队列跑完 backlog，状态记录在案。所有环节就绪：<strong>选题 ✅ &#x2F; 稿件 ✅ &#x2F; 封面 ✅ &#x2F; 自检 ✅ &#x2F; 关键词 ✅</strong>——唯独发布卡在 401 ERR_TICKET_NOT_EXIST。<strong>文章已备妥，但发布需要你扫一次码</strong>。</p>
+<h2 id="六、遗留与下一步"><a href="#六、遗留与下一步" class="headerlink" title="六、遗留与下一步"></a>六、遗留与下一步</h2><ul>
+<li><input disabled="" type="checkbox"> 扫码恢复登录链路（token 轮转需重取 QR）</li>
+<li><input disabled="" type="checkbox"> 确认 520&#x2F;1360&#x3D;38.2% 名单刻度在终稿中的呈现位置</li>
+<li><input disabled="" type="checkbox"> 归档 <code>article-20261206.txt</code> 与 watchdog 日志</li>
+</ul>
+]]></content>
+      <categories>
+        <category>自动化运维</category>
+      </categories>
+      <tags>
+        <tag>运维</tag>
+        <tag>量化</tag>
+        <tag>调试</tag>
+      </tags>
+  </entry>
 </search>
