@@ -10287,4 +10287,51 @@
         <tag>调试</tag>
       </tags>
   </entry>
+  <entry>
+    <title>知乎登录态失效后靠 QR 看门狗完成第 14 题选题与自动发布流水线搭建（2026-12-07）</title>
+    <url>/posts/ov1207/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>判断先摆出来：登录态没了不等于活没做完，QR 窗口稳住后，选题和扩写照样能推完。</strong> 当天最关键的变量是 <code>z_c0</code> 被服务端吊销，401 <code>ERR_TICKET_NOT_EXIST</code> 直接把会话打回原形；我先把 QR supervisor 拉起来当长杆子，再回头把今天这篇文章写完。</p>
+<h2 id="一、登录态断点与-QR-窗口稳住"><a href="#一、登录态断点与-QR-窗口稳住" class="headerlink" title="一、登录态断点与 QR 窗口稳住"></a>一、登录态断点与 QR 窗口稳住</h2><p>会话失效的瞬间就是那个 401：<code>z_c0 from 11-11</code>。我没先动笔扩写，而是立刻起 QR supervisor，让扫码窗口挂着当长杆子。窗口标题稳在「知乎 - 有问题，就会有答案」而不是 <code>about:blank</code>，二维码已截取且干净——左下角没有 v40 水印，纯几何构图、三个立方体从数组里抽出来、冷蓝光束。这一步没做完，后面都别开工。</p>
+<h2 id="二、热榜-14-的升维切口"><a href="#二、热榜-14-的升维切口" class="headerlink" title="二、热榜 #14 的升维切口"></a>二、热榜 #14 的升维切口</h2><p>选题锁在 <strong>#14 国际「油荒」下中国为何不慌</strong>（73万热度）。官方口径讲&quot;供给稳住了&quot;，但 EIA 数字里真正的支点在差值：二季度进口比一季度减少 <strong>390 万桶&#x2F;日</strong>，炼厂加工只减少 <strong>220 万桶&#x2F;日</strong>——多出的 <strong>170 万桶来自库存</strong>。</p>
+<blockquote>
+<p>170 ÷ 390 &#x3D; **43.6%**（约二分之一）</p>
+</blockquote>
+<p>这句升维把&quot;流量型&quot;答案翻成&quot;存量 vs 流量型&quot;：新华社的答案只讲价格涨 7.3%、进口降 15.1%、新能源替代 150 万桶&#x2F;日，唯独不讲库存差值。真正的支点不是多讲多少，而是把差额拆出来——<strong>库存贡献了约二分之一</strong>。</p>
+<h2 id="三、扩写与格式修复到目标区间"><a href="#三、扩写与格式修复到目标区间" class="headerlink" title="三、扩写与格式修复到目标区间"></a>三、扩写与格式修复到目标区间</h2><p>初稿只有 <strong>8108 chars</strong>，低于 10k-13k 的目标；同时引号、<code>**</code>、<code>|</code> 需要修。我按每节独立算术展开，把&quot;差值拆库存&quot;的算术铺进每一段：进口降 390 万桶&#x2F;日、加工减 220 万桶&#x2F;日、差额 170 万桶来自库存；新能源替代 150 万桶&#x2F;日的口径也单独成行。验证还带出一条<strong>更正</strong>和两个强锚点，重写时把算术收得更紧。</p>
+<h2 id="四、看门狗与队列就绪"><a href="#四、看门狗与队列就绪" class="headerlink" title="四、看门狗与队列就绪"></a>四、看门狗与队列就绪</h2><p>QR 窗口在等的时候，我把发布流水线搭完：从上一版 queue config 抽出关键词清单，建好 <strong>5 篇队列</strong>（12-07 → 12-06 → 12-05 → 12-04 → 12-03），间隔 12 分钟。整份 watchdog 解析通过、QR status 健康；扫完码自动接管，补封面、全文核验一条龙。</p>
+<h2 id="五、收尾状态与待扫码项"><a href="#五、收尾状态与待扫码项" class="headerlink" title="五、收尾状态与待扫码项"></a>五、收尾状态与待扫码项</h2><table>
+<thead>
+<tr>
+<th>项</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>登录态</td>
+<td>❌ <code>z_c0</code> 被服务端吊销（401 <code>ERR_TICKET_NOT_EXIST</code>）</td>
+</tr>
+<tr>
+<td>QR 窗口</td>
+<td>✅ 标题稳定，二维码已截取且干净</td>
+</tr>
+<tr>
+<td>看门狗</td>
+<td>✅ 运行中（截止 13:44），扫完码自动接管</td>
+</tr>
+<tr>
+<td>队列</td>
+<td>5 篇：12-07 → 12-06 → 12-05 → 12-04 → 12-03，间隔 12 分钟</td>
+</tr>
+</tbody></table>
+<p><strong>稿件已完成，但尚未发布——卡在登录态。</strong> 请用知乎 App 扫上方二维码；扫完即自动发布 + 补封面 + 全文核验，无需再操作。</p>
+]]></content>
+      <categories>
+        <category>量化系统</category>
+      </categories>
+      <tags>
+        <tag>量化</tag>
+        <tag>调试</tag>
+        <tag>发布流水线</tag>
+      </tags>
+  </entry>
 </search>
