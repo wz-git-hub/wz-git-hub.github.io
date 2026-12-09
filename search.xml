@@ -10334,4 +10334,73 @@
         <tag>发布流水线</tag>
       </tags>
   </entry>
+  <entry>
+    <title>把书库看门狗从过期的 demo.fan 迁到 demohappy.top（2026-12-08）</title>
+    <url>/posts/ov1208/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>换域名不是只改博客 <code>_config.yml</code>，凡是脚本里硬编码 host 的地方都要一起改；探活指向死域会让守护逻辑陷入「判定不可达 → 重启服务」的死循环。</strong></p>
+<p>demo.fan 到期不再用了。排查发现博客侧脚本早已全用 <code>demohappy.top</code>，但书库看门狗（E:\yunpan_hub）还硬编码旧域：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>位置</th>
+<th>原值 → 新值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>E:\yunpan_hub\watchdog.py</code></td>
+<td><code>PUBLIC_URL</code></td>
+<td><code>https://books.demo.fan/api/books</code> → <code>https://books.demohappy.top/api/books</code></td>
+</tr>
+<tr>
+<td><code>E:\yunpan_hub\watchdog_window.py</code></td>
+<td><code>PUBLIC_SITE</code></td>
+<td><code>https://books.demo.fan/</code> → <code>https://books.demohappy.top/</code></td>
+</tr>
+</tbody></table>
+<p><strong>后果比想象严重</strong>：旧域探活恒失败触发 <code>PUBLIC_FAIL_THRESHOLD</code> 后的隧道重启，日志显示 <code>公网连续 44538 轮不可达 → 重启 cloudflared</code>（≈15 天每 30s 空转重启），还攒出 2 个 cloudflared 实例。</p>
+<h2 id="一、验证与生效"><a href="#一、验证与生效" class="headerlink" title="一、验证与生效"></a>一、验证与生效</h2><ul>
+<li>新域 <code>https://books.demohappy.top/api/books</code> → 200 &#x2F; 66606 bytes；<code>/</code> → 200；旧域 → <code>000</code>（DNS 已彻底失效）</li>
+<li><code>wd.public_alive()</code> 实测 True；改完下一轮日志出现 <code>✅ 公网已恢复: https://books.demohappy.top/api/books</code></li>
+<li>重启两个进程才生效（内存里存的是旧值）：<code>taskkill 23624</code> 旧窗口 + <code>cmd //c start &quot;&quot; pythonw.exe watchdog_window.py</code> → 新 PID 6628，日志 <code>19:45:52 看门狗窗口启动</code></li>
+<li>清掉多余 cloudflared（kill 29940）→ 剩 1 个，公网仍 200</li>
+</ul>
+<h2 id="二、备份与落盘"><a href="#二、备份与落盘" class="headerlink" title="二、备份与落盘"></a>二、备份与落盘</h2><ul>
+<li>备份：<code>.workbuddy/tmp/backup_yunpan/&#123;watchdog.py,watchdog_window.py&#125;</code></li>
+<li>E:\yunpan_hub 不是 git 仓库，改动靠手动备份留痕</li>
+</ul>
+<h2 id="三、顺手：MEMORY-md-瘦身"><a href="#三、顺手：MEMORY-md-瘦身" class="headerlink" title="三、顺手：MEMORY.md 瘦身"></a>三、顺手：MEMORY.md 瘦身</h2><p>注入时被截断（16722 字符超限）。重写为 8681 字符（-48%），细节原样搬到新建的 <code>topics/content-tooling.md</code>（分类&#x2F;封面&#x2F;补史&#x2F;四件套）与 <code>topics/seo-and-deploy.md</code>（SEO&#x2F;JSON-LD&#x2F;IndexNow&#x2F;safe-delete），MEMORY.md 只留铁律+索引。</p>
+<h2 id="四、教训"><a href="#四、教训" class="headerlink" title="四、教训"></a>四、教训</h2><p><strong>「换域名」不是改博客 <code>_config.yml</code> 就完事</strong>：凡是脚本里硬编码 host 的地方都要一起改，尤其是<strong>探活地址</strong>——探活指向死域会让守护逻辑陷入「判定不可达 → 重启服务」的死循环，比不改更糟。</p>
+]]></content>
+      <categories>
+        <category>自动化运维</category>
+      </categories>
+      <tags>
+        <tag>域名迁移</tag>
+        <tag>看门狗</tag>
+        <tag>隧道调试</tag>
+        <tag>运维复盘</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>用海关数据拆穿AI叙事：1.16万亿顺差里藏着量价背离的陷阱（2026-12-09）</title>
+    <url>/posts/ov1209/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>官方只报金额不报数量，读者看到的1.16万亿其实是价格幻觉而非真实产能扩张。</strong> 今天一早确认了昨天那篇已正常落盘（<code>/p/2113593136127664184</code>），随即切入热榜#8选题：海关总署刚放出的11月数据，标题党喊“顺差创新高”，但没人问一句量到底涨没涨。</p>
+<h2 id="一、把官方叙事拆成可证伪的三组数字"><a href="#一、把官方叙事拆成可证伪的三组数字" class="headerlink" title="一、把官方叙事拆成可证伪的三组数字"></a>一、把官方叙事拆成可证伪的三组数字</h2><p><strong>核心支点全部来自公开快讯原文</strong>，不做二次加工：集成电路前11个月出口量仅+3.1%（绝对值3298.4亿个），金额却+112.1%至3817.8亿美元，隐含均价飙升105.72%；顺差占进出口比重从18.69%缩到15.96%，相对降幅14.60%。更狠的反事实推演是：若11月集成电路均价持平，出口增速会从30.2%直接掉到23.51%，意味着涨价单独贡献了6.69个百分点的增量。</p>
+<p><strong>反方做了公平处理</strong>：汽车出口量+44.7%、均价仅+5.02%，是真放量。结论收窄为“增长最快的两件事，一件靠价一件靠量”，避免把鸡蛋全搁在单一叙事上。NAND价格在23个月后首次下跌的异常点也一并标出，防止读者把集成电路均价暴涨等同于全面涨价。</p>
+<h2 id="二、稿件校验：9节结构下的零容忍清单"><a href="#二、稿件校验：9节结构下的零容忍清单" class="headerlink" title="二、稿件校验：9节结构下的零容忍清单"></a>二、稿件校验：9节结构下的零容忍清单</h2><p><strong>字数与格式双达标</strong>。全文11161字符、9个二级标题+5问5答，0乱码、0Markdown残留、0直引号、0重复段落。那6个“未命中”全是检查脚本冗余（5.55已写成“5.55美元”，20403&#x2F;25321.7&#x2F;7.4%未在正文使用），实际数字全部对齐，无一处幻觉引用。</p>
+<p><strong>封面生成同步完成</strong>。纯几何构图、零伪文字、零水印；画面是密集相同的小立方体（量）之上悬浮一个巨大立方体（价），视觉隐喻与“价格而非数量撑起顺差”严丝合缝，不用额外解释就能读懂。</p>
+<h2 id="三、发布链路：从脚本到线上核验"><a href="#三、发布链路：从脚本到线上核验" class="headerlink" title="三、发布链路：从脚本到线上核验"></a>三、发布链路：从脚本到线上核验</h2><p><strong>执行发布</strong>。链接落地为 <a href="https://zhuanlan.zhihu.com/p/2113902266818340409">https://zhuanlan.zhihu.com/p/2113902266818340409</a> ，时间戳2026-12-09 07:46。标题42字，完整保留量价背离的冲突感：“1.16万亿美元顺差创新高，但集成电路出口量只涨3.1%：撑起顺差的是价格，不是数量”。</p>
+<p><strong>线上核验三件事</strong>。og:image已生效（<code>8daf01346a383109b41a808df68a6ab6</code>与上传哈希一致），H1标题渲染正确，创作声明勾选状态在线上可见。z_c0 token发布后即被吊销，所有核验动作都在窗口期内完成，无残留风险。</p>
+<h2 id="四、遗留：反方数据链待补"><a href="#四、遗留：反方数据链待补" class="headerlink" title="四、遗留：反方数据链待补"></a>四、遗留：反方数据链待补</h2><p><strong>汽车均价+5.02%的绝对值未落表</strong>。当前只存了量与相对涨幅，若后续要出“顺差结构拆解”长文，需要把3817.8亿美元拆到HS编码层级，把NAND 23个月首次下跌归因到季度颗粒度。这一步没做之前，文章里那句“一件靠价一件靠量”只能算方向性结论而非定量结论。</p>
+]]></content>
+      <categories>
+        <category>随笔分享</category>
+      </categories>
+      <tags>
+        <tag>内容运营</tag>
+        <tag>宏观</tag>
+        <tag>数据分析</tag>
+      </tags>
+  </entry>
 </search>
