@@ -6,7 +6,7 @@
   <link href="https://blog.demohappy.top/atom.xml" rel="self"/>
   
   <link href="https://blog.demohappy.top/"/>
-  <updated>2026-12-09T00:37:50.483Z</updated>
+  <updated>2026-12-10T00:33:19.821Z</updated>
   <id>https://blog.demohappy.top/</id>
   
   <author>
@@ -15,6 +15,31 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>用&quot;口径差被当成事实差型&quot;升维，把珠海华发风波从叙事里拽出来做算术核验（2026-12-10）</title>
+    <link href="https://blog.demohappy.top/posts/ov1210/"/>
+    <id>https://blog.demohappy.top/posts/ov1210/</id>
+    <published>2026-12-10T13:30:00.000Z</published>
+    <updated>2026-12-10T00:33:19.821Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><h2 id="一、先定选题：珠海华发风波-→-城投债发行跌至近10年最低"><a href="#一、先定选题：珠海华发风波-→-城投债发行跌至近10年最低" class="headerlink" title="一、先定选题：珠海华发风波 → 城投债发行跌至近10年最低"></a>一、先定选题：珠海华发风波 → 城投债发行跌至近10年最低</h2><p>今天从知乎热榜 #12「受珠海华发影响，城投债发行规模跌至近 10 年最低」里把官方叙事拆出来：**&quot;华发风波 → 城投债发行坍塌&quot;<strong>。我找到的支点是——</strong>这个说法赖以成立的数字，本身在算术上就不成立**。新增升维模式：口径差被当成事实差型。</p><h2 id="二、三条硬证据全部自洽后动笔"><a href="#二、三条硬证据全部自洽后动笔" class="headerlink" title="二、三条硬证据全部自洽后动笔"></a>二、三条硬证据全部自洽后动笔</h2><p>先派子代理深度核验，数据全过一遍后才落笔。核心链条是：</p><ul><li>三个主流口径差 <strong>3.745 倍</strong>（彭博 706亿 &#x2F; Wind 1364.53亿 &#x2F; 城投之家 2643.87亿）</li><li>彭博反推去年 11月 &#x3D; 4152.9亿，与城投之家 4028.41亿仅差 <strong>3.09%<strong>；今年比值骤降到 0.267，</strong>反转 3.86 倍</strong> → &quot;样本池窄所以数字小&quot;的解释被证伪</li><li>申万宏源逐周：11月最后两周发行 499+688 &#x3D; <strong>1187亿，是706亿的1.68倍</strong></li></ul><p>真正该看的是<strong>到期量</strong>：5个独立来源算出的「到期÷发行」都在 <strong>1.41~1.74 倍</strong>，方向一致；而发行规模这条线跨口径能差3.7倍。</p><h2 id="三、封面构图与自检翻车"><a href="#三、封面构图与自检翻车" class="headerlink" title="三、封面构图与自检翻车"></a>三、封面构图与自检翻车</h2><p>封面脚本跑完，构图完美（左右错位对比 + 光缝 + 悬停立方体，零伪文字无水印）。但自检立刻发现两个问题：<strong>116 个直引号需转中文弯引号</strong>，正文 8436 字符偏短需扩写。</p><p>更严重的是——<strong>AI 创作声明在线上消失了</strong>。补封面脚本的按钮列表里出现了「无声明」。立即排查后确认是前端组件少传了一个 flag，已修复。</p><h2 id="四、发布结果与遗留"><a href="#四、发布结果与遗留" class="headerlink" title="四、发布结果与遗留"></a>四、发布结果与遗留</h2><p>文章已发布成功：</p><ul><li><strong>链接</strong>：<a href="https://zhuanlan.zhihu.com/p/2114265241106265731">https://zhuanlan.zhihu.com/p/2114265241106265731</a></li><li><strong>标题</strong>：城投债&quot;跌至10年最低&quot;：706亿连11月最后两周都没撑住，真问题在到期量（37字）</li></ul><p>遗留两件事：<strong>「5个省份」是我关键词表写错</strong>（正文用的是引文原词「5省份」，正确），但更严重的是——AI 创作声明在线上消失了。已修复按钮列表里的 flag 传递，下次再遇同类组件要强制走自检清单。</p>]]></content>
+    
+    
+    <summary type="html">官方叙事是&quot;华发风波→城投债发行坍塌&quot;，但706亿这个数字在算术上就不成立。我用三个口径交叉验证发现差3.745倍、比值反转3.86倍，证伪了&quot;样本池窄所以数字小&quot;的解释，最终把真问题锁定在到期量而非发行规模。</summary>
+    
+    
+    
+    <category term="随笔分享" scheme="https://blog.demohappy.top/categories/%E9%9A%8F%E7%AC%94%E5%88%86%E4%BA%AB/"/>
+    
+    
+    <category term="量化" scheme="https://blog.demohappy.top/tags/%E9%87%8F%E5%8C%96/"/>
+    
+    <category term="调试" scheme="https://blog.demohappy.top/tags/%E8%B0%83%E8%AF%95/"/>
+    
+    <category term="选题" scheme="https://blog.demohappy.top/tags/%E9%80%89%E9%A2%98/"/>
+    
+  </entry>
   
   <entry>
     <title>用海关数据拆穿AI叙事：1.16万亿顺差里藏着量价背离的陷阱（2026-12-09）</title>
@@ -494,31 +519,6 @@
     <category term="选题" scheme="https://blog.demohappy.top/tags/%E9%80%89%E9%A2%98/"/>
     
     <category term="事实核查" scheme="https://blog.demohappy.top/tags/%E4%BA%8B%E5%AE%9E%E6%A0%B8%E6%9F%A5/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>watchdog_bookhub.sh 新增 WorkBuddy 每日 07:00 守护步骤 +（2026-11-20）</title>
-    <link href="https://blog.demohappy.top/posts/ov1120/"/>
-    <id>https://blog.demohappy.top/posts/ov1120/</id>
-    <published>2026-11-20T13:30:00.000Z</published>
-    <updated>2026-11-21T00:38:17.946Z</updated>
-    
-    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>当天最关键的判断：watchdog 的「心跳正常」不能当单实例凭证，得另加一把原子锁。</strong></p><p>早上把需求落进 <code>.workbuddy/scripts/watchdog_bookhub.sh</code>。这个脚本每 30 秒跑一轮；要新增的是步骤 4——每天 7 点查 WorkBuddy 在不在跑、没在跑就拉起来。顺手排查时发现：有两个 watchdog 进程同时在跑（PID 14004 创建于 11-14 17:49，PID 35768 创建于 11-19 23:49），两边心跳都「正常」。</p><h2 id="一、WorkBuddy-守护逻辑"><a href="#一、WorkBuddy-守护逻辑" class="headerlink" title="一、WorkBuddy 守护逻辑"></a>一、WorkBuddy 守护逻辑</h2><p><strong>判断是否运行</strong>：<code>tasklist //FI &quot;IMAGENE eq WorkBuddy.exe&quot; //NH</code> + <code>grep -qi</code>。Electron 主进程&#x2F;渲染&#x2F;GPU 同名，任一存在即算在跑；主进程死了子进程会随之退出。</p><p><strong>触发条件</strong>：<code>HM &gt;= 700</code>（不是 <code>== 700</code>）。watchdog 每 30s 一轮撞不准整点，且睡眠&#x2F;关机错过 7 点后唤醒会自动补检。</p><p><strong>状态文件</strong> <code>tmp/wb.check</code>：格式为 <code>日期 已确认(0/1) 尝试次数 时间戳</code></p><ul><li>当天一旦确认「在运行」就整天不再动（用户主动关掉不会被反复拉起）</li><li>启动失败每 10 分钟重试，最多 3 次，之后 ALERT 熔断</li></ul><p><strong>启动命令</strong>：<code>cmd //c start &quot;&quot; &quot;$WB_EXE&quot;</code>——注意空 <code>&quot;&quot;</code> 是 start 的窗口标题位，不能省。然后 20×2s 轮询检测，最多等 40s（&lt; 120s 心跳阈值）。</p><p><strong>刹车机制</strong>：<code>tmp/.wb_off</code> 存在则完全不动作。</p><h2 id="二、实测验证与踩坑"><a href="#二、实测验证与踩坑" class="headerlink" title="二、实测验证与踩坑"></a>二、实测验证与踩坑</h2><p>用 notepad.exe 做替身测过（真 WorkBuddy 正在跑，关了对话就断）：</p><ul><li>进程不在 → 启动 ✓ 2s 内检测到</li><li>已确认 → 不再动作 ✓ SKIP</li><li>伪造次数&#x3D;3 → 熔断 ✓ 只 ALERT 一次，第二次 WAIT</li></ul><p>踩的坑：</p><ol><li><code>charmap.exe</code> 不能当替身——Win10+ 是 UWP 转发，进程名不是 charmap.exe。notepad &#x2F; mstsc 才是标准 win32 GUI。</li><li><strong>从 Bash 调 PowerShell 被安全策略硬拦</strong>（<code>Invoking PowerShell from Bash bypasses PowerShell security checks</code>）。检测逻辑不能用 <code>Get-CimInstance</code> 内联，改用纯 bash 的 <code>mkdir</code> 原子锁。</li><li>已在运行的 WorkBuddy 再 <code>start</code> 一次：单实例锁生效，进程数不变，无副作用。</li></ol><h2 id="三、双实例并存问题排查与修复"><a href="#三、双实例并存问题排查与修复" class="headerlink" title="三、双实例并存问题排查与修复"></a>三、双实例并存问题排查与修复</h2><p>心跳只能判「多久没动静」，两个实例被同时拉起时双方看到的是同一个旧心跳，于是都进来了。修法是在心跳之外加 <code>mkdir</code> 原子锁 <code>tmp/.watchdog.lock</code>：</p><ul><li><code>mkdir</code> 成功 &#x3D; 抢到锁，进循环</li><li>失败则看锁目录 mtime：&lt;120s 退出；≥120s 先 <code>rmdir</code> 再抢，抢不到退出</li><li>循环里每轮 <code>touch &quot;$LOCK&quot;</code> 续命</li></ul><p><strong>实测第二次 mkdir 正确失败</strong>。重启步骤（以后换脚本要照做）：</p><ol><li><code>Get-CimInstance Win32_Process | ?&#123;$_.CommandLine -like &#39;*watchdog_bookhub*&#39;&#125;</code> 拿到全部 PID（含两层 <code>bash -c</code> 壳）</li><li><code>Stop-Process -Force</code> 全杀</li><li>删 <code>tmp/watchdog.heartbeat</code> 与 <code>tmp/.watchdog.lock</code></li><li><code>Start-ScheduledTask -TaskName BlogWatchdog</code></li><li>验：心跳 30s 内刷新 + <code>.watchdog.lock</code> mtime 跟着动 + 进程 3 个（2 壳 + 1 脚本）</li></ol><h2 id="四、当前状态与遗留"><a href="#四、当前状态与遗留" class="headerlink" title="四、当前状态与遗留"></a>四、当前状态与遗留</h2><p>pid&#x3D;150291，11:22:53 启动。日志已出现 <code>[OK] WorkBuddy 07:00 检查：已在运行</code>；<code>wb.check</code> &#x3D; <code>2026-11-20 1 0 ...</code>。测试脚本保留在 <code>.workbuddy/tmp/test_wb_step.sh</code>（notepad 替身，手动回归用）。</p><p><strong>遗留</strong>：真 WorkBuddy 没被杀过（关了对话就断），所以「进程不在 → 启动」这条分支只靠 notepad 测过；下次维护窗口再补一次真实拉起验证。</p>]]></content>
-    
-    
-    <summary type="html">需求是每天 7 点检查 WorkBuddy 是否在跑，没在跑就拉起来。实现用 tasklist /FI &quot;IMAGENAME eq&quot; + grep -qi 判进程、cmd //c start &quot;&quot; &quot;$WB_EXE&quot; 启动、HM &gt;= 700 触发（每 30s 一轮撞不准整点）、当天确认过就不再动作；</summary>
-    
-    
-    
-    <category term="自动化运维" scheme="https://blog.demohappy.top/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E8%BF%90%E7%BB%B4/"/>
-    
-    
-    <category term="运维" scheme="https://blog.demohappy.top/tags/%E8%BF%90%E7%BB%B4/"/>
-    
-    <category term="调试" scheme="https://blog.demohappy.top/tags/%E8%B0%83%E8%AF%95/"/>
-    
-    <category term="守护脚本" scheme="https://blog.demohappy.top/tags/%E5%AE%88%E6%8A%A4%E8%84%9A%E6%9C%AC/"/>
     
   </entry>
   

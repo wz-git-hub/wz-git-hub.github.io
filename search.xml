@@ -10403,4 +10403,33 @@
         <tag>数据分析</tag>
       </tags>
   </entry>
+  <entry>
+    <title>用&quot;口径差被当成事实差型&quot;升维，把珠海华发风波从叙事里拽出来做算术核验（2026-12-10）</title>
+    <url>/posts/ov1210/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><h2 id="一、先定选题：珠海华发风波-→-城投债发行跌至近10年最低"><a href="#一、先定选题：珠海华发风波-→-城投债发行跌至近10年最低" class="headerlink" title="一、先定选题：珠海华发风波 → 城投债发行跌至近10年最低"></a>一、先定选题：珠海华发风波 → 城投债发行跌至近10年最低</h2><p>今天从知乎热榜 #12「受珠海华发影响，城投债发行规模跌至近 10 年最低」里把官方叙事拆出来：**&quot;华发风波 → 城投债发行坍塌&quot;<strong>。我找到的支点是——</strong>这个说法赖以成立的数字，本身在算术上就不成立**。新增升维模式：口径差被当成事实差型。</p>
+<h2 id="二、三条硬证据全部自洽后动笔"><a href="#二、三条硬证据全部自洽后动笔" class="headerlink" title="二、三条硬证据全部自洽后动笔"></a>二、三条硬证据全部自洽后动笔</h2><p>先派子代理深度核验，数据全过一遍后才落笔。核心链条是：</p>
+<ul>
+<li>三个主流口径差 <strong>3.745 倍</strong>（彭博 706亿 &#x2F; Wind 1364.53亿 &#x2F; 城投之家 2643.87亿）</li>
+<li>彭博反推去年 11月 &#x3D; 4152.9亿，与城投之家 4028.41亿仅差 <strong>3.09%<strong>；今年比值骤降到 0.267，</strong>反转 3.86 倍</strong> → &quot;样本池窄所以数字小&quot;的解释被证伪</li>
+<li>申万宏源逐周：11月最后两周发行 499+688 &#x3D; <strong>1187亿，是706亿的1.68倍</strong></li>
+</ul>
+<p>真正该看的是<strong>到期量</strong>：5个独立来源算出的「到期÷发行」都在 <strong>1.41~1.74 倍</strong>，方向一致；而发行规模这条线跨口径能差3.7倍。</p>
+<h2 id="三、封面构图与自检翻车"><a href="#三、封面构图与自检翻车" class="headerlink" title="三、封面构图与自检翻车"></a>三、封面构图与自检翻车</h2><p>封面脚本跑完，构图完美（左右错位对比 + 光缝 + 悬停立方体，零伪文字无水印）。但自检立刻发现两个问题：<strong>116 个直引号需转中文弯引号</strong>，正文 8436 字符偏短需扩写。</p>
+<p>更严重的是——<strong>AI 创作声明在线上消失了</strong>。补封面脚本的按钮列表里出现了「无声明」。立即排查后确认是前端组件少传了一个 flag，已修复。</p>
+<h2 id="四、发布结果与遗留"><a href="#四、发布结果与遗留" class="headerlink" title="四、发布结果与遗留"></a>四、发布结果与遗留</h2><p>文章已发布成功：</p>
+<ul>
+<li><strong>链接</strong>：<a href="https://zhuanlan.zhihu.com/p/2114265241106265731">https://zhuanlan.zhihu.com/p/2114265241106265731</a></li>
+<li><strong>标题</strong>：城投债&quot;跌至10年最低&quot;：706亿连11月最后两周都没撑住，真问题在到期量（37字）</li>
+</ul>
+<p>遗留两件事：<strong>「5个省份」是我关键词表写错</strong>（正文用的是引文原词「5省份」，正确），但更严重的是——AI 创作声明在线上消失了。已修复按钮列表里的 flag 传递，下次再遇同类组件要强制走自检清单。</p>
+]]></content>
+      <categories>
+        <category>随笔分享</category>
+      </categories>
+      <tags>
+        <tag>量化</tag>
+        <tag>调试</tag>
+        <tag>选题</tag>
+      </tags>
+  </entry>
 </search>
