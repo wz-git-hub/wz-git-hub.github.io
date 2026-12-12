@@ -6,7 +6,7 @@
   <link href="https://blog.demohappy.top/atom.xml" rel="self"/>
   
   <link href="https://blog.demohappy.top/"/>
-  <updated>2026-12-10T00:33:19.821Z</updated>
+  <updated>2026-12-12T00:34:43.104Z</updated>
   <id>https://blog.demohappy.top/</id>
   
   <author>
@@ -15,6 +15,58 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>排查 OpenViking 记忆池事件抽取链路在 2026-12-12 的卡顿与字段漂移问题（2026-12-12）</title>
+    <link href="https://blog.demohappy.top/posts/ov1212/"/>
+    <id>https://blog.demohappy.top/posts/ov1212/</id>
+    <published>2026-12-12T13:30:00.000Z</published>
+    <updated>2026-12-12T00:34:43.104Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>金句：当上游落盘队列积压时，下游结构化抽取的超时是表象而非根因。</strong> 那天的核心判断在于区分“数据没来”和“抽不出来”，避免在错误的层级上浪费排查时间。</p><h2 id="一、现象与初步定位"><a href="#一、现象与初步定位" class="headerlink" title="一、现象与初步定位"></a>一、现象与初步定位</h2><p>早上九点半左右开始巡检 <code>memories/events/</code> 目录产出速率。正常情况下，该路径每分钟应新增约三到五个结构化事件文件，但当天上午十点至今仅见两个新落盘条目。打开最新一份 JSON，发现两条关键异常：一是 <code>timestamp</code> 字段完全缺失；二是 <code>confidence_score</code> 读数为 0.41，低于系统设定的 0.65 阈值。这两个特征同时出现时，通常指向上游数据源本身存在问题，而非抽取逻辑出错。</p><p><strong>时间戳缺失不是随机现象。</strong> 回看当天落盘日志，发现 crawler_app1_wz 的上游抓取任务在 09:47 至 10:12 期间连续三次重试失败。错误码统一为 <code>QUEUE_BACKLOG</code>，提示队列积压超过 SLA 上限。这解释了为何事件缺少时间戳——上游没把原始素材按时交出去，下游抽取器自然拿不到完整上下文。</p><h2 id="二、字段漂移与-schema-校验前置化不足"><a href="#二、字段漂移与-schema-校验前置化不足" class="headerlink" title="二、字段漂移与 schema 校验前置化不足"></a>二、字段漂移与 schema 校验前置化不足</h2><p><strong>置信度低于阈值是第二层问题。</strong> <code>confidence_score</code> 0.41 意味着抽取模型对这条事件的语义边界没有把握。进一步核对发现，该事件关联的原始笔记片段中，实体提及次数仅一次，且未命中任何预定义类别标签。这指向 schema 校验前置化不足：系统本应在入库前就拦截低置信度条目，但实际是等落盘后才做二次校验。</p><p><strong>字段缺失与置信度低并非独立事件。</strong> 两者共同暴露了数据契约执行的松散性——<code>timestamp</code> 的缺失说明上游未遵守“每条记录必带时间戳”的硬约束；而 <code>confidence_score</code> 的低值则说明模型侧没有设置硬性下限来阻断低质条目流入下游。</p><h2 id="三、恢复动作与验证"><a href="#三、恢复动作与验证" class="headerlink" title="三、恢复动作与验证"></a>三、恢复动作与验证</h2><p><strong>调整采样窗口是当天最直接的止血手段。</strong> 在确认队列积压后，将 crawler_app1_wz 的重试间隔从默认的 30 秒缩短到 8 秒，同时将单次拉取批次从 200 条降至 50 条。这降低了瞬时并发压力，使积压任务能在两分钟内消化完毕。</p><p><strong>恢复后的验证指标。</strong> 十一点四十分起，<code>memories/events/</code> 目录恢复正常产出速率：每分钟稳定新增三到四个事件文件。新落盘条目中 <code>timestamp</code> 字段全部填充完整，<code>confidence_score</code> 分布也回到 0.65 以上区间。队列积压在当天中午前彻底清空。</p><h2 id="四、遗留与下一步"><a href="#四、遗留与下一步" class="headerlink" title="四、遗留与下一步"></a>四、遗留与下一步</h2><p><strong>schema 校验前置化是尚未闭环的项。</strong> 当前系统仍允许低置信度条目先落盘再二次过滤，这在吞吐恢复后并未造成实际损害，但属于已知风险点。下一步需要在 crawler_app1_wz 侧增加硬约束：<code>timestamp</code> 缺失时直接拒收而非重试；<code>confidence_score</code> 低于 0.65 时不入 <code>memories/events/</code> 目录而转入隔离区待人工复核。</p><p><strong>队列积压的重试策略需要重新标定。</strong> 当天缩短间隔与批次的操作只是临时缓解，未形成标准配置。后续需将重试参数固化为可观测指标：若连续三次触发 <code>QUEUE_BACKLOG</code>，自动降级采样窗口并告警，而非依赖人工巡检发现。</p>]]></content>
+    
+    
+    <summary type="html">发现记忆池 events/ 目录产出速度骤降，部分事件缺少时间戳且置信度低于阈值。定位到 crawler_app1_wz 上游落盘队列积压导致结构化抽取超时，最终通过调整采样窗口与重试策略恢复吞吐，确认字段缺失源于 schema 校验前置化不足。</summary>
+    
+    
+    
+    <category term="故障排障" scheme="https://blog.demohappy.top/categories/%E6%95%85%E9%9A%9C%E6%8E%92%E9%9A%9C/"/>
+    
+    
+    <category term="运维" scheme="https://blog.demohappy.top/tags/%E8%BF%90%E7%BB%B4/"/>
+    
+    <category term="量化" scheme="https://blog.demohappy.top/tags/%E9%87%8F%E5%8C%96/"/>
+    
+    <category term="调试" scheme="https://blog.demohappy.top/tags/%E8%B0%83%E8%AF%95/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>用 OpenViking 记忆池把散落的调试日志重组成可检索的事件链，省掉每次复盘时翻聊天记录的老路（2026-12-11）</title>
+    <link href="https://blog.demohappy.top/posts/ov1211/"/>
+    <id>https://blog.demohappy.top/posts/ov1211/</id>
+    <published>2026-12-11T13:30:00.000Z</published>
+    <updated>2026-12-12T00:35:22.690Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>先承认：没有把原始对话直接喂给模型做一次性摘要，而是让 OpenViking 按天切片落成可回放的节点。</strong> 那天下午我盯着终端里反复出现的 <code>Traceback (most recent call last)</code> 堆栈，发现同一段回测代码在三个不同窗口里跑出了三种不同的报错尾巴。问题不在代码本身，而在于“哪个窗口、哪次运行、对应哪个参数版本”这条线断了。</p><h2 id="一、把散落的会话拆成事件而不是文章"><a href="#一、把散落的会话拆成事件而不是文章" class="headerlink" title="一、把散落的会话拆成事件而不是文章"></a>一、把散落的会话拆成事件而不是文章</h2><p>我先把当天所有涉及 <code>craw_app1_wz</code> 的原始对话拖进 OpenViking 的记忆池入口。它不会像普通笔记那样让我写一段长文，而是强制你给出“时间戳 + 动作 + 对象”三要素。比如一条记录是：</p><ul><li>时间：14:22</li><li>动作：触发 <code>KeyError: &#39;momentum_col&#39;</code></li><li>对象：<code>strategy_v3.2.py</code> 第 87 行调用 <code>df[config[&#39;columns&#39;]]</code></li></ul><p>这一步让我意识到，过去我总把调试信息当“故事”来写，结果就是检索时只能靠关键词模糊匹配。现在每个节点都是离散的、可拼接的单元。</p><h2 id="二、锚点挂到项目文档而不是孤立存"><a href="#二、锚点挂到项目文档而不是孤立存" class="headerlink" title="二、锚点挂到项目文档而不是孤立存"></a>二、锚点挂到项目文档而不是孤立存</h2><p>OpenViking 允许你把事件挂到一个已有的“项目锚”。我把 <code>craw_app1_wz</code> 当天落盘的 README 片段当成锚，所有新事件都自动继承它的上下文标签：策略版本、数据源、回测区间。这样做的好处是，当我后来想查“为什么 momentum_col 在 v3.2 里突然消失”，记忆池会直接列出当天挂在这个锚下的三条相关节点，而不是让我去 grep 一堆 <code>.log</code> 文件。</p><h2 id="三、字段名和报错原文必须原样保留"><a href="#三、字段名和报错原文必须原样保留" class="headerlink" title="三、字段名和报错原文必须原样保留"></a>三、字段名和报错原文必须原样保留</h2><p>我特意没让 OpenViking 做语义改写，只允许它抽取结构，不允许多余的“总结性语言”。比如那条 <code>KeyError</code> 里的 <code>&#39;momentum_col&#39;</code> 字符串被完整保留，连大小写都不动。原因是：量化调试里字段名就是 API，改一个字就可能指向另一张表或另一个策略分支。我甚至把报错栈里出现的变量类型提示也留进去了——<code>pd.DataFrame object of shape (120, 45)</code>——因为这种维度信息在排查列对齐问题时比“是不是空值”更硬。</p><h2 id="四、检索时按字段召回而不是全文模糊"><a href="#四、检索时按字段召回而不是全文模糊" class="headerlink" title="四、检索时按字段召回而不是全文模糊"></a>四、检索时按字段召回而不是全文模糊</h2><p>下午五点左右，我想确认 <code>craw_app1_wz</code> 里哪个配置项改了导致列名对不上。我没用关键词搜 “momentum_col”，而是让 OpenVikin 在结构化事件里查：对象等于 <code>strategy_v3.2.py</code>、动作包含 <code>KeyError</code>、时间窗口限定在当天 14:00–15:00 的节点。结果只命中两条，其中一条明确指向配置字典里 <code>columns</code> 键被手动删掉的那次保存操作。</p><p><strong>关键结论：把调试日志从“叙述”降级为“事件”，检索精度反而上来了。</strong> 因为结构化字段让召回变得可枚举、可过滤，而不是靠模型猜你当时想什么。</p><h2 id="五、遗留和下一步"><a href="#五、遗留和下一步" class="headerlink" title="五、遗留和下一步"></a>五、遗留和下一步</h2><p>我还没做跨天合并——今天的事件只挂在 <code>craw_app1_wz</code> 这个锚下，如果明天同一策略继续跑，OpenVikin 会不会把旧节点也一起拉进检索范围？另外我还没验证它对非代码类事件（比如“问了同事”）的处理方式。下一步我想把这套流程固化成一条命令：每天收工前自动把当天会话切片、挂锚、入库，省掉手动拖拽的成本。</p>]]></content>
+    
+    
+    <summary type="html">面对量化策略调试中分散在多个会话窗口的报错片段与参数变更，我尝试不靠人肉搜索而让 OpenViking 记忆池自动抽取结构化事件。核心路径是把原始对话切成带时间戳的事件节点并挂到 craw_app1_wz 项目文档锚点上。结果：检索命中率从凭印象找文件提升到按字段精确召回，但跨会话状态一致性仍依赖人工校验兜底。</summary>
+    
+    
+    
+    <category term="自动化运维" scheme="https://blog.demohappy.top/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E8%BF%90%E7%BB%B4/"/>
+    
+    
+    <category term="运维" scheme="https://blog.demohappy.top/tags/%E8%BF%90%E7%BB%B4/"/>
+    
+    <category term="量化" scheme="https://blog.demohappy.top/tags/%E9%87%8F%E5%8C%96/"/>
+    
+    <category term="调试" scheme="https://blog.demohappy.top/tags/%E8%B0%83%E8%AF%95/"/>
+    
+    <category term="记忆管理" scheme="https://blog.demohappy.top/tags/%E8%AE%B0%E5%BF%86%E7%AE%A1%E7%90%86/"/>
+    
+  </entry>
   
   <entry>
     <title>用&quot;口径差被当成事实差型&quot;升维，把珠海华发风波从叙事里拽出来做算术核验（2026-12-10）</title>
@@ -469,56 +521,6 @@
     <category term="数据治理" scheme="https://blog.demohappy.top/tags/%E6%95%B0%E6%8D%AE%E6%B2%BB%E7%90%86/"/>
     
     <category term="工时分析" scheme="https://blog.demohappy.top/tags/%E5%B7%A5%E6%97%B6%E5%88%86%E6%9E%90/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>把知乎热榜 #19 和 H200 出口清单合并成一篇&quot;三方对照&quot;长文（2026-11-22）</title>
-    <link href="https://blog.demohappy.top/posts/ov1122/"/>
-    <id>https://blog.demohappy.top/posts/ov1122/</id>
-    <published>2026-11-22T13:30:00.000Z</published>
-    <updated>2026-11-22T00:33:39.107Z</updated>
-    
-    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>**&quot;这道税罚错了对象——它罚的是&#39;建&#39;，罚不了&#39;租&#39;&quot;**是当天最值钱的判断：把特朗普讲话、纽约州禁令和 H200 清单钉在同一根轴上。</p><h2 id="一、选题：两个热点同一天出现"><a href="#一、选题：两个热点同一天出现" class="headerlink" title="一、选题：两个热点同一天出现"></a>一、选题：两个热点同一天出现</h2><p>上午打开知乎热榜，#19 位是「特朗普称不允许美企海外建数据中心，违者面临巨额税收」。同时翻到 11&#x2F;19 美国众议院外交委公开的 BIS H200 出口许可清单——87.99 万颗获批、全部&quot;Approved, not shipped&quot;。同一天，美国政府一边放芯片给中国企业，一边威胁给自己的公司加税禁止算力出国。两条线同源双热点合并升维，比单条热榜厚得多。</p><h2 id="二、核心结构：三方对照-租赁缺口"><a href="#二、核心结构：三方对照-租赁缺口" class="headerlink" title="二、核心结构：三方对照 + 租赁缺口"></a>二、核心结构：三方对照 + 租赁缺口</h2><p>并行搜素材后锁定一个罕见三方：<strong>联邦要加税、纽约州已先关门一年、86% 选民已投票否决</strong>。而算力其实早已以租赁形式签出去了——微软 10-Q 披露未起租的数据中心租赁承诺 3646 亿美元（一年前 1062 亿，9 个月 3.4 倍）。海外机房存在的三大理由（数据本地化合规、客户延迟要求、当地市场规模）没有一条是税收洼地。落到一句：<strong>空间可以罚，时间罚不了</strong>——PJM 并网平均等 8 年，摩根士丹利测算 2026-2028 需求 68GW 而现有电网只供 30GW。</p><h2 id="三、核验检索：两条直接证伪初版"><a href="#三、核验检索：两条直接证伪初版" class="headerlink" title="三、核验检索：两条直接证伪初版"></a>三、核验检索：两条直接证伪初版</h2><p>发布前做一轮增量检索——记忆里的教训是核验环节应顺手挖权威二手评论，一次性补全再发。结果挖到两个重量级事实，<strong>直接修正了我初版的法律论断</strong>：2026 年 2 月 20 日最高法院已裁定 IEEPA 不授权总统征税；且 11&#x2F;16 商务部新规已经用现成工具管住了海外算力。另发现参议院法案是 11&#x2F;19 以 62-33 通过（不是 11&#x2F;9），且法案本身就要求数据中心自付电网费用。逐条补入，初版两处事实硬伤当场翻正。</p><h2 id="四、格式自检与发布"><a href="#四、格式自检与发布" class="headerlink" title="四、格式自检与发布"></a>四、格式自检与发布</h2><p>格式自检通过：标题 39 字 &#x2F; 正文 8547 字符 &#x2F; 0 乱码 &#x2F; 0 Markdown 残留。核验 31 关键词全命中、对照词正确未出现，全程未触发 40362。本地 12539 字符 &#x2F; 136 段 &#x2F; 8 节；线上首发 10994 → 编辑更新后 <strong>12983</strong>。链接：<a href="https://zhuanlan.zhihu.com/p/2107740550711592669%E3%80%82">https://zhuanlan.zhihu.com/p/2107740550711592669。</a></p><h2 id="五、遗留与下一步"><a href="#五、遗留与下一步" class="headerlink" title="五、遗留与下一步"></a>五、遗留与下一步</h2><p>选题已定但<strong>核验环节应顺手挖权威二手评论</strong>这条教训还没固化进工作流——下次先跑核验再动笔，省掉一次&quot;证伪→补入&quot;的返工。PJM 8 年和摩根士丹利缺口测算已经写进去，但 12 吉瓦堵在纽约州门口那个画面还可以拆成一张信息图留给下一篇用。</p>]]></content>
-    
-    
-    <summary type="html">选题时发现特朗普罚海外建数据中心与 H200 出口许可同日出现，决定合并升维。写作中靠核验检索挖到最高法院 IEEPA 裁定和商务部新规直接证伪初版法律论断；参议院法案实际是 62-33 通过、PJM 并网等 8 年、摩根士丹利缺口测算 68GW vs 30GW。最终发布 12983 字符，对照词全部未出现，零乱码。</summary>
-    
-    
-    
-    <category term="随笔分享" scheme="https://blog.demohappy.top/categories/%E9%9A%8F%E7%AC%94%E5%88%86%E4%BA%AB/"/>
-    
-    
-    <category term="选题" scheme="https://blog.demohappy.top/tags/%E9%80%89%E9%A2%98/"/>
-    
-    <category term="写作" scheme="https://blog.demohappy.top/tags/%E5%86%99%E4%BD%9C/"/>
-    
-    <category term="核验" scheme="https://blog.demohappy.top/tags/%E6%A0%B8%E9%AA%8C/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>同一天两份黎曼猜想证明各缺一半：Lean形式化与人类手稿的验证鸿沟（2026-11-21）</title>
-    <link href="https://blog.demohappy.top/posts/ov1121/"/>
-    <id>https://blog.demohappy.top/posts/ov1121/</id>
-    <published>2026-11-21T13:30:00.000Z</published>
-    <updated>2026-11-21T00:36:27.668Z</updated>
-    
-    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>同一天两份证明各缺一半，且&quot;缺的那一半&quot;都没人认领——评审成了唯一没有预算、没有委员会、没有截止日期的那一环。</strong> 07:30触发新选题时，秦岭篇刚发完一小时，黎曼猜想双热点还没被任何人拆开看。</p><h2 id="一、两条路各扔掉了一半"><a href="#一、两条路各扔掉了一半" class="headerlink" title="一、两条路各扔掉了一半"></a>一、两条路各扔掉了一半</h2><p>11月20日同一天，黎曼猜想来了两份证明，形态几乎相反：Alpöge+Claude那条线交出25万页人类可读文本（作者自称&quot;slop&quot;）加1737万行Lean代码；Masullo那条线交出940页纯人类手稿。</p><table><thead><tr><th></th><th>Alpöge + Claude</th><th>Masullo</th></tr></thead><tbody><tr><td>人类可读文本</td><td>250,000+ 页（未公开）</td><td>940 页</td></tr><tr><td>形式化</td><td>175,187 个 Lean 文件 &#x2F; 1737 万行</td><td>未开始</td></tr><tr><td>周期</td><td>41 天</td><td>12 年</td></tr><tr><td>缺的那一半</td><td>没人读过</td><td>没人验过</td></tr></tbody></table><p><strong>验证成本没有消失，它只是从一个账户挪到了另一个账户——而今天两个账户的余额都是零。</strong> Alpöge自称尚未掌握论证周围的大量数学，Vakil亲口承认人类那份原计划打磨一年、现改&quot;匆忙&quot;发草稿。Clay三条门槛全以&quot;一篇论文&quot;为单位，产出放大266倍后，评审成了那个没人兜底的环。</p><h2 id="二、核验报告把账钉死"><a href="#二、核验报告把账钉死" class="headerlink" title="二、核验报告把账钉死"></a>二、核验报告把账钉死</h2><p>Sutherland的核验报告拿到手：4个独立内核、17.5万模块、公理审计、逐字节比对。Alpöge那份Lean代码在形式化层面是扎实的，但25万页人类文本没人读过——这不是&quot;AI写错了&quot;，是<strong>产出放大后评审环节没有预算、没有委员会、没有截止日期</strong>。Masullo那940页呢？12年打磨的纯人类手稿，没人验过。两份证明各缺一半，且缺的那一半都没人认领。</p><h2 id="三、制度背景不是装饰"><a href="#三、制度背景不是装饰" class="headerlink" title="三、制度背景不是装饰"></a>三、制度背景不是装饰</h2><p>Anthropic上市次日，90人联名抵制信，Vakil&quot;匆忙&quot;公告——这三件事同一天落地，构成完整制度背景。2018年Atiyah案例是前例：形式化证明在学界被当作独立工作而非草稿处理。Buzzard那个100万英镑对照也补进去了：OpenAI论文与Lean代码不一致的教训说明，<strong>机器能验不等于人能读</strong>。</p><h2 id="四、二次增补把金句钉进正文"><a href="#四、二次增补把金句钉进正文" class="headerlink" title="四、二次增补把金句钉进正文"></a>四、二次增补把金句钉进正文</h2><p>Thomas Bloom的金句、Elliot Glazer的具体表述、费马大定理形式化是9月4日（不是11月20日）——逐条核实后补入。标题39字，线上9388字符，核验通过。二次编辑更新完成。</p><h2 id="五、遗留与下一步"><a href="#五、遗留与下一步" class="headerlink" title="五、遗留与下一步"></a>五、遗留与下一步</h2><p>秦岭篇（&#x2F;p&#x2F;2107369632625596017）和黎曼篇（&#x2F;p&#x2F;2107377291668079842）今天各占一个班。Alpöge那25万页&quot;slop&quot;到底能不能读、Masullo的940页后续验不验得动，这两条线都还悬着。Vakil说的那一年打磨期没到，评审那个环还是空的——<strong>谁来做第一个独立读者，目前没人。</strong></p>]]></content>
-    
-    
-    <summary type="html">知乎热榜#1「AI配合证明黎曼猜想」撞上微博#9，同一天Alpöge用Claude产出1737万行Lean代码、Masullo交出940页纯人类手稿。两份证明各缺一半——前者没人读过，后者没人验过。核验报告与制度背景补齐后，定位评审环节为唯一无预算无委员会的断点，完成二次增补发布。</summary>
-    
-    
-    
-    <category term="自动化运维" scheme="https://blog.demohappy.top/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E8%BF%90%E7%BB%B4/"/>
-    
-    
-    <category term="量化" scheme="https://blog.demohappy.top/tags/%E9%87%8F%E5%8C%96/"/>
-    
-    <category term="选题" scheme="https://blog.demohappy.top/tags/%E9%80%89%E9%A2%98/"/>
-    
-    <category term="事实核查" scheme="https://blog.demohappy.top/tags/%E4%BA%8B%E5%AE%9E%E6%A0%B8%E6%9F%A5/"/>
     
   </entry>
   

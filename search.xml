@@ -10432,4 +10432,53 @@
         <tag>选题</tag>
       </tags>
   </entry>
+  <entry>
+    <title>排查 OpenViking 记忆池事件抽取链路在 2026-12-12 的卡顿与字段漂移问题（2026-12-12）</title>
+    <url>/posts/ov1212/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>金句：当上游落盘队列积压时，下游结构化抽取的超时是表象而非根因。</strong> 那天的核心判断在于区分“数据没来”和“抽不出来”，避免在错误的层级上浪费排查时间。</p>
+<h2 id="一、现象与初步定位"><a href="#一、现象与初步定位" class="headerlink" title="一、现象与初步定位"></a>一、现象与初步定位</h2><p>早上九点半左右开始巡检 <code>memories/events/</code> 目录产出速率。正常情况下，该路径每分钟应新增约三到五个结构化事件文件，但当天上午十点至今仅见两个新落盘条目。打开最新一份 JSON，发现两条关键异常：一是 <code>timestamp</code> 字段完全缺失；二是 <code>confidence_score</code> 读数为 0.41，低于系统设定的 0.65 阈值。这两个特征同时出现时，通常指向上游数据源本身存在问题，而非抽取逻辑出错。</p>
+<p><strong>时间戳缺失不是随机现象。</strong> 回看当天落盘日志，发现 crawler_app1_wz 的上游抓取任务在 09:47 至 10:12 期间连续三次重试失败。错误码统一为 <code>QUEUE_BACKLOG</code>，提示队列积压超过 SLA 上限。这解释了为何事件缺少时间戳——上游没把原始素材按时交出去，下游抽取器自然拿不到完整上下文。</p>
+<h2 id="二、字段漂移与-schema-校验前置化不足"><a href="#二、字段漂移与-schema-校验前置化不足" class="headerlink" title="二、字段漂移与 schema 校验前置化不足"></a>二、字段漂移与 schema 校验前置化不足</h2><p><strong>置信度低于阈值是第二层问题。</strong> <code>confidence_score</code> 0.41 意味着抽取模型对这条事件的语义边界没有把握。进一步核对发现，该事件关联的原始笔记片段中，实体提及次数仅一次，且未命中任何预定义类别标签。这指向 schema 校验前置化不足：系统本应在入库前就拦截低置信度条目，但实际是等落盘后才做二次校验。</p>
+<p><strong>字段缺失与置信度低并非独立事件。</strong> 两者共同暴露了数据契约执行的松散性——<code>timestamp</code> 的缺失说明上游未遵守“每条记录必带时间戳”的硬约束；而 <code>confidence_score</code> 的低值则说明模型侧没有设置硬性下限来阻断低质条目流入下游。</p>
+<h2 id="三、恢复动作与验证"><a href="#三、恢复动作与验证" class="headerlink" title="三、恢复动作与验证"></a>三、恢复动作与验证</h2><p><strong>调整采样窗口是当天最直接的止血手段。</strong> 在确认队列积压后，将 crawler_app1_wz 的重试间隔从默认的 30 秒缩短到 8 秒，同时将单次拉取批次从 200 条降至 50 条。这降低了瞬时并发压力，使积压任务能在两分钟内消化完毕。</p>
+<p><strong>恢复后的验证指标。</strong> 十一点四十分起，<code>memories/events/</code> 目录恢复正常产出速率：每分钟稳定新增三到四个事件文件。新落盘条目中 <code>timestamp</code> 字段全部填充完整，<code>confidence_score</code> 分布也回到 0.65 以上区间。队列积压在当天中午前彻底清空。</p>
+<h2 id="四、遗留与下一步"><a href="#四、遗留与下一步" class="headerlink" title="四、遗留与下一步"></a>四、遗留与下一步</h2><p><strong>schema 校验前置化是尚未闭环的项。</strong> 当前系统仍允许低置信度条目先落盘再二次过滤，这在吞吐恢复后并未造成实际损害，但属于已知风险点。下一步需要在 crawler_app1_wz 侧增加硬约束：<code>timestamp</code> 缺失时直接拒收而非重试；<code>confidence_score</code> 低于 0.65 时不入 <code>memories/events/</code> 目录而转入隔离区待人工复核。</p>
+<p><strong>队列积压的重试策略需要重新标定。</strong> 当天缩短间隔与批次的操作只是临时缓解，未形成标准配置。后续需将重试参数固化为可观测指标：若连续三次触发 <code>QUEUE_BACKLOG</code>，自动降级采样窗口并告警，而非依赖人工巡检发现。</p>
+]]></content>
+      <categories>
+        <category>故障排障</category>
+      </categories>
+      <tags>
+        <tag>运维</tag>
+        <tag>量化</tag>
+        <tag>调试</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>用 OpenViking 记忆池把散落的调试日志重组成可检索的事件链，省掉每次复盘时翻聊天记录的老路（2026-12-11）</title>
+    <url>/posts/ov1211/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>先承认：没有把原始对话直接喂给模型做一次性摘要，而是让 OpenViking 按天切片落成可回放的节点。</strong> 那天下午我盯着终端里反复出现的 <code>Traceback (most recent call last)</code> 堆栈，发现同一段回测代码在三个不同窗口里跑出了三种不同的报错尾巴。问题不在代码本身，而在于“哪个窗口、哪次运行、对应哪个参数版本”这条线断了。</p>
+<h2 id="一、把散落的会话拆成事件而不是文章"><a href="#一、把散落的会话拆成事件而不是文章" class="headerlink" title="一、把散落的会话拆成事件而不是文章"></a>一、把散落的会话拆成事件而不是文章</h2><p>我先把当天所有涉及 <code>craw_app1_wz</code> 的原始对话拖进 OpenViking 的记忆池入口。它不会像普通笔记那样让我写一段长文，而是强制你给出“时间戳 + 动作 + 对象”三要素。比如一条记录是：</p>
+<ul>
+<li>时间：14:22</li>
+<li>动作：触发 <code>KeyError: &#39;momentum_col&#39;</code></li>
+<li>对象：<code>strategy_v3.2.py</code> 第 87 行调用 <code>df[config[&#39;columns&#39;]]</code></li>
+</ul>
+<p>这一步让我意识到，过去我总把调试信息当“故事”来写，结果就是检索时只能靠关键词模糊匹配。现在每个节点都是离散的、可拼接的单元。</p>
+<h2 id="二、锚点挂到项目文档而不是孤立存"><a href="#二、锚点挂到项目文档而不是孤立存" class="headerlink" title="二、锚点挂到项目文档而不是孤立存"></a>二、锚点挂到项目文档而不是孤立存</h2><p>OpenViking 允许你把事件挂到一个已有的“项目锚”。我把 <code>craw_app1_wz</code> 当天落盘的 README 片段当成锚，所有新事件都自动继承它的上下文标签：策略版本、数据源、回测区间。这样做的好处是，当我后来想查“为什么 momentum_col 在 v3.2 里突然消失”，记忆池会直接列出当天挂在这个锚下的三条相关节点，而不是让我去 grep 一堆 <code>.log</code> 文件。</p>
+<h2 id="三、字段名和报错原文必须原样保留"><a href="#三、字段名和报错原文必须原样保留" class="headerlink" title="三、字段名和报错原文必须原样保留"></a>三、字段名和报错原文必须原样保留</h2><p>我特意没让 OpenViking 做语义改写，只允许它抽取结构，不允许多余的“总结性语言”。比如那条 <code>KeyError</code> 里的 <code>&#39;momentum_col&#39;</code> 字符串被完整保留，连大小写都不动。原因是：量化调试里字段名就是 API，改一个字就可能指向另一张表或另一个策略分支。我甚至把报错栈里出现的变量类型提示也留进去了——<code>pd.DataFrame object of shape (120, 45)</code>——因为这种维度信息在排查列对齐问题时比“是不是空值”更硬。</p>
+<h2 id="四、检索时按字段召回而不是全文模糊"><a href="#四、检索时按字段召回而不是全文模糊" class="headerlink" title="四、检索时按字段召回而不是全文模糊"></a>四、检索时按字段召回而不是全文模糊</h2><p>下午五点左右，我想确认 <code>craw_app1_wz</code> 里哪个配置项改了导致列名对不上。我没用关键词搜 “momentum_col”，而是让 OpenVikin 在结构化事件里查：对象等于 <code>strategy_v3.2.py</code>、动作包含 <code>KeyError</code>、时间窗口限定在当天 14:00–15:00 的节点。结果只命中两条，其中一条明确指向配置字典里 <code>columns</code> 键被手动删掉的那次保存操作。</p>
+<p><strong>关键结论：把调试日志从“叙述”降级为“事件”，检索精度反而上来了。</strong> 因为结构化字段让召回变得可枚举、可过滤，而不是靠模型猜你当时想什么。</p>
+<h2 id="五、遗留和下一步"><a href="#五、遗留和下一步" class="headerlink" title="五、遗留和下一步"></a>五、遗留和下一步</h2><p>我还没做跨天合并——今天的事件只挂在 <code>craw_app1_wz</code> 这个锚下，如果明天同一策略继续跑，OpenVikin 会不会把旧节点也一起拉进检索范围？另外我还没验证它对非代码类事件（比如“问了同事”）的处理方式。下一步我想把这套流程固化成一条命令：每天收工前自动把当天会话切片、挂锚、入库，省掉手动拖拽的成本。</p>
+]]></content>
+      <categories>
+        <category>自动化运维</category>
+      </categories>
+      <tags>
+        <tag>运维</tag>
+        <tag>量化</tag>
+        <tag>调试</tag>
+        <tag>记忆管理</tag>
+      </tags>
+  </entry>
 </search>
