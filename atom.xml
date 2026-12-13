@@ -6,7 +6,7 @@
   <link href="https://blog.demohappy.top/atom.xml" rel="self"/>
   
   <link href="https://blog.demohappy.top/"/>
-  <updated>2026-12-12T00:34:43.104Z</updated>
+  <updated>2026-12-13T00:35:04.326Z</updated>
   <id>https://blog.demohappy.top/</id>
   
   <author>
@@ -15,6 +15,31 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>把&quot;专家号300普通号30&quot;的十倍价差拆成四道算术题再发出去（2026-12-13）</title>
+    <link href="https://blog.demohappy.top/posts/ov1213/"/>
+    <id>https://blog.demohappy.top/posts/ov1213/</id>
+    <published>2026-12-13T13:30:00.000Z</published>
+    <updated>2026-12-13T00:35:04.326Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>登录态假401是拼Cookie头不完整造成的——先修掉它再谈稿子。</strong></p><p>今天最该被记住的一件事：我差点把一篇好稿写成坏稿。<code>/api/v4/me</code> 返回200，证明之前的401不是账号问题，是我拼的Cookie头少了字段；一旦补全，选题、材料、登录窗三件事同时落地。热榜#17&quot;同一个医院同一个医生，挂他的专家号要300，普通号只要30&quot;被锁死为制度类硬新闻，避开当天娱乐科技热搜。</p><h2 id="一、把口径错位拆成四道算术题"><a href="#一、把口径错位拆成四道算术题" class="headerlink" title="一、把口径错位拆成四道算术题"></a>一、把口径错位拆成四道算术题</h2><p><strong>第一支：不是同一把尺子。</strong><br>普通门诊走政府指导价——湖南目录里主治10元、副主任25元、主任35元；特需走市场调节价——湘雅副主任及以上78元、主任300元。两把尺子量出来的数，先分开再谈倍数，否则就是拿挂牌差去套自付差。</p><p><strong>第二支：10%红线量的是收入不是号源。</strong><br>湘医保发〔2025〕63号里两道&quot;10%&quot;全部是金额口径。特需人次占 <strong>1.28%</strong> 就顶到线；反过来，如果按人次算到10%，收入占比直接冲到 **48.78%**。这是今天最硬的一句：红线量的是钱不是号源。</p><p><strong>第三支：医保限额放大价差。</strong><br>广州限额7元&#x2F;诊次下，30元号自付23、300元号自付293——<strong>12.74倍</strong>（挂牌仅10倍）；对10元号则达 <strong>97.67倍</strong>。</p><p><strong>第四支：两省待遇相反。</strong><br>湖南&#x3D;特需全部不纳入统筹；河北&#x3D;按普通诊查费标准支付。河北自己文件里还藏了个矛盾：13人×20分钟&#x3D;260分钟&gt;240分钟，两个上限互相打架——这是今天比&quot;涨价&quot;更值得说的点。</p><h2 id="二、扩稿与自检的连环坑"><a href="#二、扩稿与自检的连环坑" class="headerlink" title="二、扩稿与自检的连环坑"></a>二、扩稿与自检的连环坑</h2><p><strong>扩到目标长度后才发现逻辑断。</strong><br>把新块插进第3节后，&quot;10%的号。&quot;和&quot;这个误读本身&quot;被拆开，50%那行还重复出现。先修结构再谈字数：重写整段、合并近重复段落，才过自检。</p><p><strong>算术要独立重算。</strong><br>自查抓到一处错比：<strong>3000&#x2F;350 &#x3D; 8.57</strong>，不是10；还有直引号混用。两处都改干净才算数——不能靠&quot;差不多对&quot;过关。</p><h2 id="三、封面零伪文本的几何配方"><a href="#三、封面零伪文本的几何配方" class="headerlink" title="三、封面零伪文本的几何配方"></a>三、封面零伪文本的几何配方</h2><p>纯几何、零伪文本、无水印：一个立方体被单独拎出来重新定价，主题就是&quot;同一医生两个价&quot;。封面md5与页面一致才算过。</p><h2 id="四、发布前的格式预检"><a href="#四、发布前的格式预检" class="headerlink" title="四、发布前的格式预检"></a>四、发布前的格式预检</h2><p>脚本自动识别当天日期；AI声明勾选必查；pre-publish format check跑完才允许发出去——不是信任问题，是流程问题。</p><h2 id="五、活体校验与MEMORY-md瘦身"><a href="#五、活体校验与MEMORY-md瘦身" class="headerlink" title="五、活体校验与MEMORY.md瘦身"></a>五、活体校验与MEMORY.md瘦身</h2><p><strong>未认证的628字节返回其实是知乎的反爬重定向（预期内）。</strong><br>Playwright认证后确认标题正确、封面渲染正常、AI声明徽章在标题下方；一个关键词不匹配：正文里写的是&quot;辽宁&quot;不是&quot;辽宁省&quot;，按实际文本记。</p><p>MEMORY.md从11,789被截断过，今天又涨到 <strong>11,875</strong> 字——压回注入上限之下才安全：先condense、把旧条目卷成索引、保留最近几天全文，最终落到 <strong>10,784</strong>。automation memory也从 <strong>79.6K</strong> 压到 <strong>12.6K</strong>，近期天保全量。</p><h2 id="遗留"><a href="#遗留" class="headerlink" title="遗留"></a>遗留</h2><ul><li>两省待遇对照还差一个&quot;如果河北也按特需价收&quot;的反事实推演；今天没写进去。</li><li>MEMORY.md里&quot;AI声明徽章位置随版本变动&quot;那条要留个观察项，下次发布前看是否仍在标题下方。</li></ul>]]></content>
+    
+    
+    <summary type="html">知乎热榜#17问同一个医生为何挂出两个价。主流答案停在价格歧视，本文用湘医保文件、湖南目录与两省医保待遇把口径错位拆开：特需人次占1.28%即顶线、广州限额下自付差达12.74倍、河北按普通诊查费支付反向对照。最终成稿扩至1.29万字，封面零伪文本，发布后活体校验通过。</summary>
+    
+    
+    
+    <category term="随笔分享" scheme="https://blog.demohappy.top/categories/%E9%9A%8F%E7%AC%94%E5%88%86%E4%BA%AB/"/>
+    
+    
+    <category term="量化" scheme="https://blog.demohappy.top/tags/%E9%87%8F%E5%8C%96/"/>
+    
+    <category term="调试" scheme="https://blog.demohappy.top/tags/%E8%B0%83%E8%AF%95/"/>
+    
+    <category term="运营" scheme="https://blog.demohappy.top/tags/%E8%BF%90%E8%90%A5/"/>
+    
+  </entry>
   
   <entry>
     <title>排查 OpenViking 记忆池事件抽取链路在 2026-12-12 的卡顿与字段漂移问题（2026-12-12）</title>
@@ -496,31 +521,6 @@
     <category term="内容生产" scheme="https://blog.demohappy.top/tags/%E5%86%85%E5%AE%B9%E7%94%9F%E4%BA%A7/"/>
     
     <category term="核验" scheme="https://blog.demohappy.top/tags/%E6%A0%B8%E9%AA%8C/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>MES 产线改名、本地工时库与实动工时重算（2026-11-23）</title>
-    <link href="https://blog.demohappy.top/posts/ov1123/"/>
-    <id>https://blog.demohappy.top/posts/ov1123/</id>
-    <published>2026-11-23T13:30:00.000Z</published>
-    <updated>2026-11-24T00:34:48.980Z</updated>
-    
-    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p><strong>开工数据的空值不是 M3，是 25T——上一版把两者混并了。</strong></p><h2 id="一、口径更正：M3-与-25T-拆开"><a href="#一、口径更正：M3-与-25T-拆开" class="headerlink" title="一、口径更正：M3 与 25T 拆开"></a>一、口径更正：M3 与 25T 拆开</h2><p>之前我把 MES <code>ord_cmf_10</code> 里的空值当成 25T 的旧名做了别名合并（筛 25T 会命中 M3），<strong>这是错的</strong>。现在按你说的改回来了：</p><table><thead><tr><th>MES <code>ord_cmf_10</code></th><th>归属</th><th>筛选 <code>25T</code></th><th>筛选 <code>M3</code></th></tr></thead><tbody><tr><td>空</td><td><strong>25T 手工流水线</strong></td><td>✅ 命中</td><td>—</td></tr><tr><td><code>M3</code></td><td><strong>M3 产线</strong>（另一条线）</td><td>—</td><td>✅ 命中</td></tr><tr><td><code>C4</code> 等</td><td>原样保留</td><td>—</td><td>—</td></tr></tbody></table><p><code>_mes_line_canon()</code> 现在只做「空 → 25T」一件事。MES 库一个字节没动。</p><h2 id="二、本地工时库：三张表-按天-upsert"><a href="#二、本地工时库：三张表-按天-upsert" class="headerlink" title="二、本地工时库：三张表 + 按天 upsert"></a>二、本地工时库：三张表 + 按天 upsert</h2><p>启动后自动创建 <code>data/factory_metrics.db</code>，三张表：</p><ul><li>**<code>mes_start</code>**（开工，lot 主键）</li><li>**<code>mes_report</code>**（报工，<code>lot+工序</code>主键）</li><li><strong><code>sync_log</code></strong></li></ul><p>按天 upsert，不是 append——重复同步不会翻倍；同一工序多人报工保留最后一条。后台线程启动 15 秒后跑第一次、之后每 30 分钟一次。</p><h2 id="三、实动工时重算：从-时间差-到-在场时长"><a href="#三、实动工时重算：从-时间差-到-在场时长" class="headerlink" title="三、实动工时重算：从&quot;时间差&quot;到&quot;在场时长&quot;"></a>三、实动工时重算：从&quot;时间差&quot;到&quot;在场时长&quot;</h2><p>原来一个工序的实动，是上一道报工到这次报工的跨度——人可能去别的工位取料、停线等件、待检，这些时段也被算进实动，达成率显得偏低。现在改成：<strong>在同一个窗口内每 10 秒查看一次该区域有没有人，只把&quot;有人&quot;的时间计入实动</strong>。</p><table><thead><tr><th>区域</th><th>视频工位</th><th>工序</th></tr></thead><tbody><tr><td>底层组装布线</td><td><code>DCZZBX</code></td><td>散热器清洁、IGBT预紧固、底层组装、底层布线、IGBT紧固、过程检查1</td></tr><tr><td>上层组装</td><td><code>SCZZ</code></td><td>上层组装</td></tr><tr><td>上层布线</td><td><code>SCBX</code></td><td>上层布线、过程检查2</td></tr></tbody></table><h2 id="四、三个口径可切换，默认区域在场时长"><a href="#四、三个口径可切换，默认区域在场时长" class="headerlink" title="四、三个口径可切换，默认区域在场时长"></a>四、三个口径可切换，默认区域在场时长</h2><p>页面上加了效率达成率 tab，不改动原来的。演示数据实测：</p><ul><li><strong>区域在场时长</strong>（默认）：116.2%</li><li><strong>区域人·分钟</strong>（在场×人数，2人协作算双份）：105.4%</li><li><strong>开报工时间差</strong>（旧口径，留着做对比）：98.9%</li></ul><p>三者差异正好对应&quot;人离开区域的时间&quot;和&quot;几个人同时在场&quot;这两件事。标准工时来自 V2-城信2 的 SQL 查询，最新数据更新到昨天；覆盖率低时自动回落到原逻辑并标注来源。</p><h2 id="五、遗留与下一步"><a href="#五、遗留与下一步" class="headerlink" title="五、遗留与下一步"></a>五、遗留与下一步</h2><p>视频流和开工数据的名字还没改完（M3→25T），另一个对话里待确认；标准工时库只同步到昨天，明天要补上当天分区。</p>]]></content>
-    
-    
-    <summary type="html">开工数据里空产线被误并入 M3，需拆回独立；报工时间差被当成实动工时导致达成率失真。引入视频采样在场时长替代纯时间差计算，新增本地 SQLite 三表做按天 upsert，默认口径区域在场时长实测 116.2%、人·分钟 105.4%、旧口径 98.9%，三口径可切换对比。</summary>
-    
-    
-    
-    <category term="工厂数字化" scheme="https://blog.demohappy.top/categories/%E5%B7%A5%E5%8E%82%E6%95%B0%E5%AD%97%E5%8C%96/"/>
-    
-    
-    <category term="制造" scheme="https://blog.demohappy.top/tags/%E5%88%B6%E9%80%A0/"/>
-    
-    <category term="数据治理" scheme="https://blog.demohappy.top/tags/%E6%95%B0%E6%8D%AE%E6%B2%BB%E7%90%86/"/>
-    
-    <category term="工时分析" scheme="https://blog.demohappy.top/tags/%E5%B7%A5%E6%97%B6%E5%88%86%E6%9E%90/"/>
     
   </entry>
   
